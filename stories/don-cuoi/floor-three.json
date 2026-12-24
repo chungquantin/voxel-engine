@@ -1,0 +1,793 @@
+{
+ "voxel": 1,
+ "kind": "scene",
+ "name": "floor-three",
+ "note": "Nam stops on the third landing and sees the second bowl.",
+ "models": {
+  "ac-unit": "../../library/modern/models/ac-unit.json",
+  "altar": "../../library/modern/models/altar.json",
+  "bed": "../../library/modern/models/bed.json",
+  "bookshelf": "../../library/modern/models/bookshelf.json",
+  "bowl": "../../library/modern/models/bowl.json",
+  "chair": "../../library/modern/models/chair.json",
+  "clothesline": "../../library/modern/models/clothesline.json",
+  "dad": "../../library/modern/models/dad.json",
+  "desk": "../../library/modern/models/desk.json",
+  "dining-table": "../../library/modern/models/dining-table.json",
+  "elevator": "../../library/modern/models/elevator.json",
+  "fan": "../../library/modern/models/fan.json",
+  "floor-mat": "../../library/modern/models/floor-mat.json",
+  "fridge": "../../library/modern/models/fridge.json",
+  "grandpa": "../../library/modern/models/grandpa.json",
+  "kid": "../../library/modern/models/kid.json",
+  "kitchenette": "../../library/modern/models/kitchenette.json",
+  "laptop": "../../library/modern/models/laptop.json",
+  "meal-tray": "../../library/modern/models/meal-tray.json",
+  "mom": "../../library/modern/models/mom.json",
+  "nam": "../../library/modern/models/nam.json",
+  "office": "../../library/modern/models/office.json",
+  "plant": "../../library/modern/models/plant.json",
+  "plate-101": "../../library/modern/models/plate-101.json",
+  "plate-201": "../../library/modern/models/plate-201.json",
+  "plate-301": "../../library/modern/models/plate-301.json",
+  "plate-401": "../../library/modern/models/plate-401.json",
+  "plate-501": "../../library/modern/models/plate-501.json",
+  "ring-light": "../../library/modern/models/ring-light.json",
+  "roof": "../../library/modern/models/roof.json",
+  "room": "../../library/modern/models/room.json",
+  "stairs": "../../library/modern/models/stairs.json",
+  "stairs-ground": "../../library/modern/models/stairs-ground.json",
+  "streamer": "../../library/modern/models/streamer.json",
+  "street": "../../library/modern/models/street.json",
+  "street-lamp": "../../library/modern/models/street-lamp.json",
+  "street-tree": "../../library/modern/models/street-tree.json",
+  "tower-a": "../../library/modern/models/tower-a.json",
+  "tower-b": "../../library/modern/models/tower-b.json",
+  "tower-c": "../../library/modern/models/tower-c.json",
+  "tube-light": "../../library/modern/models/tube-light.json",
+  "tube-light-off": "../../library/modern/models/tube-light-off.json",
+  "tv": "../../library/modern/models/tv.json",
+  "wardrobe": "../../library/modern/models/wardrobe.json",
+  "water-tank": "../../library/modern/models/water-tank.json"
+ },
+ "mood": {
+  "base": "night",
+  "fill": 0.62,
+  "lamps": 1.35,
+  "back": [
+   "#141a3a",
+   "#4a4478"
+  ]
+ },
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "rooms": [
+  [
+   -0.7000000000000002,
+   0.7,
+   -2.7,
+   4.2,
+   4.05,
+   -0.4700000000000002
+  ],
+  [
+   -0.7000000000000002,
+   4.2,
+   -2.7,
+   4.2,
+   7.55,
+   -0.4700000000000002
+  ],
+  [
+   -0.7000000000000002,
+   7.7,
+   -2.7,
+   4.2,
+   11.049999999999999,
+   -0.4700000000000002
+  ],
+  [
+   -0.7000000000000002,
+   11.2,
+   -2.7,
+   4.2,
+   14.549999999999999,
+   -0.4700000000000002
+  ],
+  [
+   -0.7000000000000002,
+   14.7,
+   -2.7,
+   4.2,
+   18.05,
+   -0.4700000000000002
+  ]
+ ],
+ "actors": [
+  {
+   "id": "street",
+   "model": "street"
+  },
+  {
+   "id": "room-1",
+   "model": "room",
+   "at": [
+    1.75,
+    0.5,
+    -1.6
+   ],
+   "team": "#e8c98f"
+  },
+  {
+   "id": "stairs-1",
+   "model": "stairs-ground",
+   "at": [
+    -2.5,
+    0.5,
+    -1.6
+   ],
+   "team": "#d8dccb"
+  },
+  {
+   "id": "plate-1",
+   "model": "plate-101",
+   "at": [
+    -1.25,
+    3,
+    -2.6
+   ]
+  },
+  {
+   "id": "lamp-1",
+   "model": "tube-light",
+   "at": [
+    1.75,
+    3.8125,
+    -1.475
+   ]
+  },
+  {
+   "id": "room-2",
+   "model": "room",
+   "at": [
+    1.75,
+    4,
+    -1.6
+   ],
+   "team": "#e6b4c4"
+  },
+  {
+   "id": "stairs-2",
+   "model": "stairs",
+   "at": [
+    -2.5,
+    4,
+    -1.6
+   ],
+   "team": "#d8dccb"
+  },
+  {
+   "id": "plate-2",
+   "model": "plate-201",
+   "at": [
+    -1.25,
+    6.125,
+    -2.6
+   ]
+  },
+  {
+   "id": "lamp-2",
+   "model": "tube-light",
+   "at": [
+    1.75,
+    7.3125,
+    -1.475
+   ]
+  },
+  {
+   "id": "room-3",
+   "model": "room",
+   "at": [
+    1.75,
+    7.5,
+    -1.6
+   ],
+   "team": "#a9c4a4"
+  },
+  {
+   "id": "stairs-3",
+   "model": "stairs",
+   "at": [
+    -2.5,
+    7.5,
+    -1.6
+   ],
+   "team": "#d8dccb"
+  },
+  {
+   "id": "plate-3",
+   "model": "plate-301",
+   "at": [
+    -1.25,
+    9.625,
+    -2.6
+   ]
+  },
+  {
+   "id": "lamp-3",
+   "model": "tube-light",
+   "at": [
+    1.75,
+    10.8125,
+    -1.475
+   ]
+  },
+  {
+   "id": "room-4",
+   "model": "room",
+   "at": [
+    1.75,
+    11,
+    -1.6
+   ],
+   "team": "#a9bfd6"
+  },
+  {
+   "id": "stairs-4",
+   "model": "stairs",
+   "at": [
+    -2.5,
+    11,
+    -1.6
+   ],
+   "team": "#d8dccb"
+  },
+  {
+   "id": "plate-4",
+   "model": "plate-401",
+   "at": [
+    -1.25,
+    13.125,
+    -2.6
+   ]
+  },
+  {
+   "id": "lamp-4",
+   "model": "tube-light",
+   "at": [
+    1.75,
+    14.3125,
+    -1.475
+   ]
+  },
+  {
+   "id": "room-5",
+   "model": "room",
+   "at": [
+    1.75,
+    14.5,
+    -1.6
+   ],
+   "team": "#d9a98a"
+  },
+  {
+   "id": "stairs-5",
+   "model": "stairs",
+   "at": [
+    -2.5,
+    14.5,
+    -1.6
+   ],
+   "team": "#d8dccb"
+  },
+  {
+   "id": "plate-5",
+   "model": "plate-501",
+   "at": [
+    -1.25,
+    16.625,
+    -2.6
+   ]
+  },
+  {
+   "id": "dark-5",
+   "model": "tube-light-off",
+   "at": [
+    1.75,
+    17.8125,
+    -1.475
+   ],
+   "during": [
+    0,
+    null
+   ]
+  },
+  {
+   "id": "lift",
+   "model": "elevator",
+   "at": [
+    -2,
+    0.75,
+    -2.6
+   ]
+  },
+  {
+   "id": "roof",
+   "model": "roof",
+   "at": [
+    0,
+    18,
+    -1.6
+   ]
+  },
+  {
+   "id": "tank",
+   "model": "water-tank",
+   "at": [
+    2.8,
+    18.25,
+    -1.8
+   ]
+  },
+  {
+   "id": "washing",
+   "model": "clothesline",
+   "at": [
+    -0.4,
+    18.25,
+    -1.4000000000000001
+   ]
+  },
+  {
+   "id": "kitchen-1",
+   "model": "kitchenette",
+   "at": [
+    0.5,
+    0.75,
+    -2.1625
+   ]
+  },
+  {
+   "id": "fridge-1",
+   "model": "fridge",
+   "at": [
+    2.6875,
+    0.75,
+    -2.225
+   ]
+  },
+  {
+   "id": "tv-1",
+   "model": "tv",
+   "at": [
+    3.6875,
+    0.75,
+    -2.1
+   ],
+   "turn": -55
+  },
+  {
+   "id": "stool-1",
+   "model": "chair",
+   "at": [
+    1.90625,
+    0.75,
+    -2.1625
+   ],
+   "team": "#e9776a"
+  },
+  {
+   "id": "tray-1",
+   "model": "meal-tray",
+   "at": [
+    1.875,
+    0.75,
+    -1.2875
+   ]
+  },
+  {
+   "id": "fan-1",
+   "model": "fan",
+   "at": [
+    3.875,
+    0.75,
+    -0.9125000000000001
+   ],
+   "turn": -60,
+   "team": "#58a6d8"
+  },
+  {
+   "id": "bed-2",
+   "model": "bed",
+   "at": [
+    0.9375,
+    4.25,
+    -2.1
+   ],
+   "team": "#c98ad0"
+  },
+  {
+   "id": "ring-2",
+   "model": "ring-light",
+   "at": [
+    3.125,
+    4.25,
+    -0.9750000000000001
+   ],
+   "turn": -115
+  },
+  {
+   "id": "chair-2",
+   "model": "chair",
+   "at": [
+    2,
+    4.25,
+    -1.225
+   ],
+   "turn": 42,
+   "team": "#f2a7c3"
+  },
+  {
+   "id": "wardrobe-2",
+   "model": "wardrobe",
+   "at": [
+    3.3125,
+    4.25,
+    -2.225
+   ]
+  },
+  {
+   "id": "plant-2",
+   "model": "plant",
+   "at": [
+    -0.25,
+    4.25,
+    -0.9750000000000001
+   ]
+  },
+  {
+   "id": "altar-3",
+   "model": "altar",
+   "at": [
+    0.625,
+    9.375,
+    -2.6
+   ]
+  },
+  {
+   "id": "table-3",
+   "model": "dining-table",
+   "at": [
+    1.875,
+    7.75,
+    -1.2875
+   ]
+  },
+  {
+   "id": "hisbowl-3",
+   "model": "bowl",
+   "at": [
+    1.4375,
+    8.5,
+    -1.225
+   ]
+  },
+  {
+   "id": "herbowl-3",
+   "model": "bowl",
+   "at": [
+    2.3125,
+    8.5,
+    -1.225
+   ]
+  },
+  {
+   "id": "seat-3",
+   "model": "chair",
+   "at": [
+    0.75,
+    7.75,
+    -1.2875
+   ],
+   "turn": 48,
+   "team": "#5f8f7a"
+  },
+  {
+   "id": "empty-3",
+   "model": "chair",
+   "at": [
+    3,
+    7.75,
+    -1.2875
+   ],
+   "turn": -90,
+   "team": "#5f8f7a"
+  },
+  {
+   "id": "books-3",
+   "model": "bookshelf",
+   "at": [
+    0.5,
+    7.75,
+    -2.2875
+   ]
+  },
+  {
+   "id": "plant-3",
+   "model": "plant",
+   "at": [
+    3.8125,
+    7.75,
+    -2.1
+   ]
+  },
+  {
+   "id": "fan-3",
+   "model": "fan",
+   "at": [
+    3.8125,
+    7.75,
+    -1.0375
+   ],
+   "turn": -60,
+   "team": "#8a9a6a"
+  },
+  {
+   "id": "desk-4",
+   "model": "desk",
+   "at": [
+    2.125,
+    11.25,
+    -1.225
+   ]
+  },
+  {
+   "id": "laptop-4",
+   "model": "laptop",
+   "at": [
+    2.375,
+    12.0625,
+    -1.2875
+   ],
+   "turn": 62
+  },
+  {
+   "id": "chair-4",
+   "model": "chair",
+   "at": [
+    0.875,
+    11.25,
+    -1.225
+   ],
+   "turn": 90,
+   "team": "#4a5468"
+  },
+  {
+   "id": "bed-4",
+   "model": "floor-mat",
+   "at": [
+    0.75,
+    11.25,
+    -2.1
+   ],
+   "team": "#6d7fa0"
+  },
+  {
+   "id": "books-4",
+   "model": "bookshelf",
+   "at": [
+    3.375,
+    11.25,
+    -2.2875
+   ]
+  },
+  {
+   "id": "mat-5",
+   "model": "floor-mat",
+   "at": [
+    2.625,
+    14.75,
+    -2.0375
+   ],
+   "team": "#e08a5a"
+  },
+  {
+   "id": "wardrobe-5",
+   "model": "wardrobe",
+   "at": [
+    0.875,
+    14.75,
+    -2.225
+   ]
+  },
+  {
+   "id": "table-5",
+   "model": "dining-table",
+   "at": [
+    1.75,
+    14.75,
+    -1.1625
+   ]
+  },
+  {
+   "id": "seat-5",
+   "model": "chair",
+   "at": [
+    0.6875,
+    14.75,
+    -1.1625
+   ],
+   "turn": 90,
+   "team": "#d9574a"
+  },
+  {
+   "id": "fan-5",
+   "model": "fan",
+   "at": [
+    3.75,
+    14.75,
+    -1.2875
+   ],
+   "turn": -50,
+   "team": "#e3b04b"
+  },
+  {
+   "id": "lamp-post",
+   "model": "street-lamp",
+   "at": [
+    -5.4,
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "id": "tree",
+   "model": "street-tree",
+   "at": [
+    5.1,
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "id": "ac-2",
+   "model": "ac-unit",
+   "at": [
+    4.27,
+    5.2,
+    -2.1
+   ],
+   "turn": 90
+  },
+  {
+   "id": "ac-4",
+   "model": "ac-unit",
+   "at": [
+    4.27,
+    12.4,
+    -2.1
+   ],
+   "turn": 90
+  },
+  {
+   "id": "city-a",
+   "model": "tower-a",
+   "at": [
+    -6.4,
+    0,
+    -9
+   ]
+  },
+  {
+   "id": "city-b",
+   "model": "tower-b",
+   "at": [
+    6.6,
+    0,
+    -8
+   ]
+  },
+  {
+   "id": "city-c",
+   "model": "tower-c",
+   "at": [
+    1,
+    0,
+    -12
+   ],
+   "scale": 1.6
+  },
+  {
+   "id": "dad",
+   "model": "dad",
+   "at": [
+    0.875,
+    0.75,
+    -1.2875
+   ],
+   "turn": 70,
+   "clip": "floor-phone"
+  },
+  {
+   "id": "mom",
+   "model": "mom",
+   "at": [
+    2.875,
+    0.75,
+    -1.2875
+   ],
+   "turn": -60,
+   "clip": "floor-phone"
+  },
+  {
+   "id": "kid",
+   "model": "kid",
+   "at": [
+    1.90625,
+    0.84375,
+    -2.1625
+   ],
+   "turn": 5,
+   "clip": "sit-phone"
+  },
+  {
+   "id": "streamer",
+   "model": "streamer",
+   "at": [
+    2,
+    4.25,
+    -1.225
+   ],
+   "turn": 42,
+   "clip": "show"
+  },
+  {
+   "id": "grandpa",
+   "model": "grandpa",
+   "at": [
+    0.75,
+    7.75,
+    -1.2875
+   ],
+   "turn": 48,
+   "clip": "sit"
+  },
+  {
+   "id": "office",
+   "model": "office",
+   "at": [
+    0.9375,
+    11.25,
+    -1.225
+   ],
+   "turn": 90,
+   "clip": "desk-sleep"
+  },
+  {
+   "id": "nam",
+   "model": "nam",
+   "at": [
+    -1.4375,
+    7.75,
+    -1.225
+   ],
+   "turn": 50,
+   "clip": "pant"
+  }
+ ],
+ "length": 3,
+ "camera": {
+  "target": [
+   0.1,
+   9.2,
+   -1.6
+  ],
+  "radius": 3.9,
+  "turn": -10,
+  "tilt": 5,
+  "fov": 22
+ }
+}

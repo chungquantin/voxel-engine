@@ -14,6 +14,7 @@
   },
   "scripts": {
     "voxel": "node src/cli.ts",
+    "library": "node library/modern/build.ts && node stories/don-cuoi/build.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",

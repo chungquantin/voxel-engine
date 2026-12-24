@@ -17,7 +17,7 @@ export const MOODS: Record<string, Mood> = {
 };
 
 /** A light made by glowing voxels. */
-export interface Lamp { at: Vec3; rgb: Rgb; power: number }
+export interface Lamp { at: Vec3; rgb: Rgb; power: number; /** Lights nothing outside this box. */ room?: number[] }
 export interface Item { actor: string; model: Model; parts: Mat4[]; team: Rgb }
 export interface View { target: Vec3; radius: number; turn: number; tilt: number; fov: number }
 export interface Frame { items: Item[]; lamps: Lamp[]; view: View; mood: Mood }
@@ -87,7 +87,7 @@ export function frameAt(s: Scene, t: number): Frame {
     else root = compose(spot(s, a, t), [0, turn, 0], [k, k, k]);
     // Copies start out of step with each other.
     const parts = poseModel(m, clip, since(a.clip, t) * (a.speed ?? 1) + (a.id.includes('#') ? new Rng(a.id).next() * 3 : 0), root), it: Item = { actor: a.id, model: m, parts, team: linear(a.team ?? '#d9574a') };
-    items.push(it); by.set(a.id, it); for (const l of lampsOf(m)) lamps.push({ at: apply(parts[l.part], ...l.at), rgb: l.rgb, power: l.power * k });
+    items.push(it); by.set(a.id, it); for (const l of lampsOf(m)) { const at = apply(parts[l.part], ...l.at), room = s.doc.rooms?.find((r) => at.every((v, i) => v >= r[i] && v <= r[i + 3])); lamps.push({ at, rgb: l.rgb, power: l.power * k, ...(room ? { room } : {}) }); }
   }
   const c = s.doc.camera ?? {}, v = s.still, view: View = { target: [...valueAt(c.target, t, v.target)] as Vec3, radius: valueAt(c.radius, t, v.radius), turn: valueAt(c.turn, t, v.turn), tilt: valueAt(c.tilt, t, v.tilt), fov: v.fov };
   if (c.follow) { const a = s.placed.find((b) => b.id === c.follow); if (a) { const p = spot(s, a, t); view.target = [p[0], p[1] + (c.target ? view.target[1] : 0.8), p[2]]; } }

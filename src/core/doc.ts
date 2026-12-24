@@ -80,6 +80,8 @@ export interface SceneDoc {
   actors: Actor[]; camera?: Camera;
   mood?: string | Partial<Mood> & { base?: string };
   size?: [number, number]; length?: number; fps?: number;
+  /** Closed boxes in blocks, [x0, y0, z0, x1, y1, z1]. A lamp inside one lights only what is inside it, so light does not pass through floors. */
+  rooms?: [number, number, number, number, number, number][];
 }
 export type Doc = ModelDoc | SceneDoc | import('../engine/project.ts').GameDoc;
 

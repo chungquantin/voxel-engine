@@ -1,0 +1,1 @@
+{"voxel":1,"kind":"model","name":"tube-light","note":"Ceiling tube, lit.","paints":{"case":{"ramp":["#e0ded9","#eceae4","#eceae4","#edebe5"]},"tube":{"ramp":["#fff2cf","#fffaf0"],"glow":true}},"parts":[{"name":"body","shapes":[{"shape":"box","at":[-12,1,-2],"size":[24,2,4],"paint":"case"},{"shape":"box","at":[-11,0,-1],"size":[22,1,2],"paint":"tube"}]}]}

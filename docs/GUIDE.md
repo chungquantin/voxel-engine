@@ -60,8 +60,11 @@ Give head and arms `"parent": "body"`. L is +x. Your own clip: `"wave": { "lengt
 - `on` stands an actor on another, so you never work out ground height. `turn: "path"` faces the way it walks. `hold: { "actor", "part" }` puts it in a hand.
 - `scatter: { "count", "area": [x0, z0, x1, z1], "seed", "clear", "size" }` places copies clear of the others and of where they walk.
 - `during: [from, to]` limits when an actor exists. Leave `camera` out and it frames the actors by itself.
+- `rooms: [[x0, y0, z0, x1, y1, z1], ...]` in blocks: a lamp inside such a box lights only what is inside it. Without it, light passes through walls and floors. Pictures and clips only, not the browser.
 - Moods: `studio day dawn dusk night`, or `{ "base": "dusk", "lamps": 2 }`.
 - After `shot`, read `seen` and `hidden`: they say how much of the picture each actor fills, where it is, and who cannot be seen.
+
+For stories set today there is a ready library of people, rooms and street things: `library/modern/README.md`.
 
 ## A game
 

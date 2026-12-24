@@ -1,0 +1,1 @@
+{"voxel":1,"kind":"model","name":"rain","note":"One long drop. Scatter it, clip fall.","paints":{"water":{"ramp":["#9cc4ee","#c3def8"]}},"parts":[{"name":"drop","shapes":[{"shape":"box","at":[0,0,0],"size":[1,6,1],"paint":"water"}]}],"rules":{"floats":true}}

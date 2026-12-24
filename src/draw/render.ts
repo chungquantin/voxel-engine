@@ -100,7 +100,7 @@ export function render(f: Frame, o: Options): Picture {
           const A = q * 4, ao = (SHADE[s.ao[A]] * (1 - u) + SHADE[s.ao[A + 1]] * u) * (1 - v) + (SHADE[s.ao[A + 3]] * (1 - u) + SHADE[s.ao[A + 2]] * u) * v;
           const nl = nx * sun[0] + ny * sun[1] + nz * sun[2], k = nl > 0 ? (nl * lit(px, py, pz, n)) / 1.6 : 0, h = ny * 0.5 + 0.5;
           let l0 = sunC[0] * k + earth[0] + (sky[0] - earth[0]) * h, l1 = sunC[1] * k + earth[1] + (sky[1] - earth[1]) * h, l2 = sunC[2] * k + earth[2] + (sky[2] - earth[2]) * h;
-          for (const l of lamps) { const ax = l.at[0] - px, ay = l.at[1] - py, az = l.at[2] - pz, dd = ax * ax + ay * ay + az * az; if (dd > 36) continue; const dl = Math.sqrt(dd) || 1, face = Math.max(0, (nx * ax + ny * ay + nz * az) / dl) * 0.85 + 0.15, e = 1 - dd / 36, kk = (l.power * mood.lamps * 1.35 * face * e * e) / (0.45 + dd); l0 += l.rgb[0] * kk; l1 += l.rgb[1] * kk; l2 += l.rgb[2] * kk; }
+          for (const l of lamps) { const ax = l.at[0] - px, ay = l.at[1] - py, az = l.at[2] - pz, dd = ax * ax + ay * ay + az * az; if (dd > 36) continue; const q = l.room; if (q && (px + nx * 0.02 < q[0] || py + ny * 0.02 < q[1] || pz + nz * 0.02 < q[2] || px + nx * 0.02 > q[3] || py + ny * 0.02 > q[4] || pz + nz * 0.02 > q[5])) continue; const dl = Math.sqrt(dd) || 1, face = Math.max(0, (nx * ax + ny * ay + nz * az) / dl) * 0.85 + 0.15, e = 1 - dd / 36, kk = (l.power * mood.lamps * 1.35 * face * e * e) / (0.45 + dd); l0 += l.rgb[0] * kk; l1 += l.rgb[1] * kk; l2 += l.rgb[2] * kk; }
           r = cr * l0 * ao; gg = cg * l1 * ao; b = cb * l2 * ao;
         }
         if (fog) { const k = 1 - Math.exp(-Math.max(0, d - L.dist) * fog); r += (bg0 - r) * k; gg += (bg1 - gg) * k; b += (bg2 - b) * k; }

@@ -82,7 +82,7 @@ export const ACTOR_FIELDS = ['id', 'model', 'at', 'turn', 'scale', 'team', 'clip
 /** `models` are the loaded ones, by the names the scene uses. */
 function sceneIssues(n: Notes, d: SceneDoc, models: Record<string, ModelDoc>, moods: string[]): Issue[] {
   const x = d as Any;
-  if (x.voxel !== 1) n.err('voxel', 'VERSION', `needs "voxel": 1, got ${JSON.stringify(x.voxel)}.`); n.known(x, ['voxel', 'kind', 'name', 'note', 'models', 'actors', 'camera', 'mood', 'size', 'length', 'fps'], 'scene');
+  if (x.voxel !== 1) n.err('voxel', 'VERSION', `needs "voxel": 1, got ${JSON.stringify(x.voxel)}.`); n.known(x, ['voxel', 'kind', 'name', 'note', 'models', 'actors', 'camera', 'mood', 'size', 'length', 'fps', 'rooms'], 'scene'); if (x.rooms !== undefined) { if (!Array.isArray(x.rooms)) n.err('rooms', 'NOT_A_LIST', 'needs a list of boxes [x0, y0, z0, x1, y1, z1].'); else x.rooms.forEach((r: any, i: number) => { if (!Array.isArray(r) || r.length !== 6 || !r.every(Number.isFinite) || r[3] <= r[0] || r[4] <= r[1] || r[5] <= r[2]) n.err(`rooms[${i}]`, 'BAD_ROOM', 'needs [x0, y0, z0, x1, y1, z1] in blocks, the low corner first.'); }); }
   if (typeof x.name !== 'string' || !x.name) n.err('name', 'NO_NAME', 'needs a name.'); if (!Array.isArray(x.actors) || !x.actors.length) { n.err('actors', 'NO_ACTORS', 'needs at least one actor.'); return n.list; }
   const mood = typeof x.mood === 'string' ? x.mood : x.mood?.base; if (mood !== undefined && !moods.includes(mood)) n.err('mood', 'UNKNOWN_MOOD', `no mood called "${mood}".`, near(mood, moods));
   if (x.size !== undefined) n.vec(x.size, 'size', 2, true); if (x.length !== undefined && n.num(x.length, 'length') && x.length <= 0) n.err('length', 'BAD_LENGTH', 'must be above 0 seconds.');
