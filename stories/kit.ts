@@ -25,8 +25,8 @@ export function story({ dir, lines, reader, models, rest = {} }: Setup) {
       const used = Object.fromEntries([...new Set(actors.map((a) => a.model))].map((m) => { if (!all.has(m)) throw new Error(`There is no model called ${m}`); return [m, all.get(m)!]; }));
       shots.push({ name, length: len[name], scene: { voxel: 1, kind: 'scene', name, note, models: used, actors, mood, camera, length: len[name], ...more }, ...cut });
     },
-    /** Small print at the top: a source, or "Hình minh họa". */
-    small(shot: string, text: string, from = 0.3) { notes.push({ shot, from, to: len[shot] - 0.1, text, style: 'note', at: 0.115 }); },
+    /** Small print: a source, or "Hình minh họa". `at` 0.775 puts it under the captions, for shots with signs or windows at the top. */
+    small(shot: string, text: string, from = 0.3, at = 0.115) { notes.push({ shot, from, to: len[shot] - 0.1, text, style: 'note', at }); },
     film(name: string, note: string, sound: Pick<SoundDoc, 'cues' | 'music'>): FilmDoc {
       const left = lines.filter((l) => !shots.some((s) => s.name === l.name)); if (left.length) throw new Error(`No shot yet for: ${left.map((l) => l.name).join(', ')}`);
       const told = said.flatMap((s) => { const list = groups(s.words); return list.flatMap((g, i) => g.map((w, k): Caption => ({ shot: s.name, from: +(w.from + LEAD).toFixed(3), to: +((k < g.length - 1 ? g[k + 1].from : Math.min(w.to + 0.25, list[i + 1]?.[0].from ?? w.to + 0.25)) + LEAD).toFixed(3), text: g.map((x) => x.text).join(' '), style: 'told', mark: k, at: 0.72 }))); });

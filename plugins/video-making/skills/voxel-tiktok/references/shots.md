@@ -1,6 +1,6 @@
 # Shots and sound
 
-Read `docs/GUIDE.md` for models, scenes and films, and `stories/starship/shots.ts` for a whole film of worked examples. What exists already: `library/modern/README.md` (people, street, rooms, country) and `library/space/README.md` (rockets, fire, smoke). Merge libraries with `models: [...library, ...space]`. Make new models in `library/` so later episodes have them, and look at each with `node src/cli.ts look`.
+Read `docs/GUIDE.md` for models, scenes and films, and `stories/starship/shots.ts` for a whole film of worked examples. What exists already: `library/modern/README.md` (people, street, rooms, country) and `library/space/README.md` (rockets, fire, smoke) and `library/cafe/README.md` (shop, price slices, phone). Merge libraries with `models: [...library, ...space, ...cafe]`. When the top of the picture holds a sign or windows, put small print under the captions: `small(shot, text, 0.3, 0.775)`. Make new models in `library/` so later episodes have them, and look at each with `node src/cli.ts look`.
 
 ## `stories/kit.ts`
 

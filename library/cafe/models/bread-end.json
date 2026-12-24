@@ -1,0 +1,1 @@
+{"voxel":1,"kind":"model","name":"bread-end","note":"The heel of a loaf: a small crust.","paints":{"crust":{"ramp":["#b9772f","#d0913f","#dfa655"],"style":"rough","grain":2},"crumb":"#f6e3b8"},"parts":[{"name":"body","shapes":[{"shape":"box","at":[-2,0,-3],"size":[3,5,6],"paint":"crust","round":true},{"shape":"box","at":[-2,0,-2],"size":[1,4,4],"paint":"crumb","mode":"tint"}]}]}
