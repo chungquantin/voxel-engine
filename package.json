@@ -15,7 +15,7 @@
   "scripts": {
     "voxel": "node src/cli.ts",
     "story": "node tools/story.ts",
-    "library": "node library/modern/build.ts && node library/space/build.ts && node library/cafe/build.ts && node stories/don-cuoi/build.ts",
+    "library": "node library/modern/build.ts && node library/space/build.ts && node library/cafe/build.ts && node library/chips/build.ts && node stories/don-cuoi/build.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",

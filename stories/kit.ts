@@ -11,6 +11,13 @@ export const drift = <T>(a: T, b: T, long: number) => ({ keys: [[0, a], [long, b
 /** Keys at spoken moments. A faster or slower reader moves the words, so a key never comes before the one ahead of it. */
 export const keys = <T>(...list: Key<T>[]) => { let last = -1; return { keys: list.map(([t, v, e]): Key<T> => { last = Math.max(0, t, last + 0.02); return e ? [last, v, e] : [last, v]; }) }; };
 
+/** Aims lower by `k` of the framing, which lifts the subject clear of the captions. */
+export const raise = (camera: Camera, k = 0.22): Camera => {
+  type P = [number, number, number]; const r = camera.radius!, size = (t: number): number => { if (typeof r === 'number') return r; const i = r.keys.findIndex(([x]) => x > t); if (i < 0) return r.keys.at(-1)![1]; if (!i) return r.keys[0][1]; const [a, u] = r.keys[i - 1], [b, v] = r.keys[i]; return u + ((v - u) * (t - a)) / (b - a); };
+  const list: Key<P>[] = Array.isArray(camera.target) ? [0, ...(typeof r === 'number' ? [] : r.keys.map(([t]) => t).filter((t) => t > 0))].map((t) => [t, camera.target as P]) : (camera.target as { keys: Key<P>[] }).keys;
+  return { ...camera, target: { keys: list.map(([t, [x, y, z], ...e]) => [t, [x, y - k * size(t), z], ...e] as Key<P>) } };
+};
+
 export interface Setup { /** import.meta.dirname */ dir: string; lines: Told[]; reader: 'clone' | 'takes'; models: ModelDoc[]; /** Quiet after a line, in seconds, where the picture needs it. */ rest?: Record<string, number> }
 export function story({ dir, lines, reader, models, rest = {} }: Setup) {
   const LEAD = 0.15, voice = `${dir}/voice`, said = heard(lines, reader === 'clone' ? `${voice}/clone` : voice, `${voice}/draft`), all = new Map(models.map((m) => [m.name, m]));

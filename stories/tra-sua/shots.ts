@@ -3,7 +3,7 @@ import type { Vec3 } from '../../src/core/math.ts';
 import { cafe, COST, START } from '../../library/cafe/models.ts';
 import { library } from '../../library/modern/build.ts';
 import { space } from '../../library/space/models.ts';
-import { drift, keys, one, story, type Camera, type Mood } from '../kit.ts';
+import { drift, keys, one, raise, story, type Camera, type Mood } from '../kit.ts';
 import { lines, reader } from './script.ts';
 import { score } from './sound.ts';
 
@@ -15,9 +15,7 @@ const NIGHT: Mood = { base: 'night', fill: 0.7, haze: 0.3, lamps: 1.25, back: ['
 const APP: Mood = { base: 'studio', back: ['#2a2148', '#7a5a9c'], fill: 0.85, power: 1.8, from: [-40, 38], lamps: 0.7 };
 /** Every sign here is at the top, so the small print goes under the captions. */
 const small = (shot: string, text: string, from = 0.3) => print(shot, text, from, 0.775);
-/** Aims lower by `k` of the framing, which lifts the subject clear of the captions. */
-const add = (name: string, note: string, mood: Mood, actors: Actor[], camera: Camera, cut = {}, k = 0.22) => { const r = camera.radius!, size = (t: number): number => { if (typeof r === 'number') return r; const i = r.keys.findIndex(([x]) => x > t); if (i < 0) return r.keys.at(-1)![1]; if (!i) return r.keys[0][1]; const [a, u] = r.keys[i - 1], [b, v] = r.keys[i]; return u + ((v - u) * (t - a)) / (b - a); };
-  const list: [number, P, ...string[]][] = Array.isArray(camera.target) ? [0, ...(typeof r === 'number' ? [] : r.keys.map(([t]) => t).filter((t) => t > 0))].map((t) => [t, camera.target as P]) : (camera.target as unknown as { keys: [number, P, ...string[]][] }).keys; put(name, note, mood, actors, { ...camera, target: { keys: list.map(([t, [x, y, z], ...e]) => [t, [x, y - k * size(t), z], ...e]) } as never }, cut); };
+const add = (name: string, note: string, mood: Mood, actors: Actor[], camera: Camera, cut = {}, k = 0.22) => put(name, note, mood, actors, raise(camera, k), cut);
 const NAMES = COST.map(([n]) => n), from = (n: string) => NAMES.indexOf(n), HIGH = 100 / 16;
 
 /** Slices from `first` up, standing on `at`, with the lid on. `move` replaces the place of a slice, `fall` is when those above the first come down onto the ground. */

@@ -1,6 +1,6 @@
 # Shots and sound
 
-Read `docs/GUIDE.md` for models, scenes and films, and `stories/starship/shots.ts` for a whole film of worked examples. What exists already: `library/modern/README.md` (people, street, rooms, country) and `library/space/README.md` (rockets, fire, smoke) and `library/cafe/README.md` (shop, price slices, phone). Merge libraries with `models: [...library, ...space, ...cafe]`. When the top of the picture holds a sign or windows, put small print under the captions: `small(shot, text, 0.3, 0.775)`. Make new models in `library/` so later episodes have them, and look at each with `node src/cli.ts look`.
+Read `docs/GUIDE.md` for models, scenes and films, and `stories/starship/shots.ts` for a whole film of worked examples. What exists already: `library/modern/README.md` (people, street, rooms, country) and `library/space/README.md` (rockets, fire, smoke) and `library/cafe/README.md` (shop, price slices, phone) and `library/chips/README.md` (AI robot, scales, coins, boards, shelves, bakeries). Merge libraries with `models: [...library, ...space, ...cafe, ...chips]`. When the top of the picture holds a sign or windows, put small print under the captions: `small(shot, text, 0.3, 0.775)`. Make new models in `library/` so later episodes have them, and look at each with `node src/cli.ts look`.
 
 ## `stories/kit.ts`
 
@@ -14,6 +14,8 @@ Read `docs/GUIDE.md` for models, scenes and films, and `stories/starship/shots.t
 - Captions sit at 0.72 of the height and small print at 0.115. Keep faces and hands between 0.2 and 0.65, and nothing important at the right edge or the bottom fifth, where the app draws its buttons.
 - `radius` is the camera's framing size in blocks: about 1 for a face, 2 for a person and a thing, 4 and up for a building.
 - Never let the camera see past the edge of the ground. Put houses, hills, sea or sky behind, and ground in front.
+- `raise(camera, 0.22)` from `kit.ts` aims lower, which lifts the subject clear of the captions. The picture is only about 1.1 `radius` wide, so two things side by side need a small gap or a bigger `radius`.
+- A low camera far away can end up under the ground: add more `street` or floor toward the viewer and keep `tilt` above about -5 in wide shots.
 - Pavement in `street` is 0.5 blocks high; people stand at `y` 0.5 there.
 
 ## Keeping it alive

@@ -10,6 +10,7 @@ import { booth, takeIssue, trim } from '../src/sound/booth.ts';
 import { learned, said } from '../src/sound/voice.ts';
 import { space } from '../library/space/models.ts';
 import { cafe } from '../library/cafe/models.ts';
+import { chips } from '../library/chips/models.ts';
 
 const RATE = 48000;
 /** Tone where someone speaks, nothing where they pause. */
@@ -28,9 +29,9 @@ test('the music steps back under a voice', () => {
   assert.ok(loudness(s, 2.4, 2.95) < loudness(s, 0.2, 1.4) - 5, 'rain is lower while the recording runs'); assert.ok(loudness(s, 3, 4) > loudness(s, 2.4, 2.95) + 3);
 });
 test('a missing recording is named', () => assert.throws(() => readWav('/nowhere/line.wav'), /no recording at \/nowhere\/line\.wav/));
-for (const [kind, m] of [...space.map((m) => ['space', m] as const), ...cafe.map((m) => ['cafe', m] as const)]) test(`${kind} model ${m.name} is sound and its file matches`, () => { assert.deepEqual(checkModel(m).issues.filter((i) => i.level === 'error'), []); assert.deepEqual(JSON.parse(readFileSync(`library/${kind}/models/${m.name}.json`, 'utf8')), JSON.parse(JSON.stringify(m))); });
-for (const n of ['starship', 'tra-sua']) test(`every shot of ${n} builds`, () => { const d = JSON.parse(readFileSync(`stories/${n}/film.json`, 'utf8')) as FilmDoc; assert.deepEqual(validateFilm(d), []); for (const s of d.shots) assert.ok(frameAt(buildScene(s.scene as SceneDoc), (s.length ?? 1) / 2).items.length); });
-for (const n of ['starship', 'tra-sua']) test(`${n} matches its recipe`, { skip: !existsSync(`stories/${n}/voice/clone`) && 'no recordings here' }, async () => { const { film } = await import(`../stories/${n}/shots.ts`); assert.deepEqual(JSON.parse(readFileSync(`stories/${n}/film.json`, 'utf8')), JSON.parse(JSON.stringify(film))); });
+for (const [kind, m] of [...space.map((m) => ['space', m] as const), ...cafe.map((m) => ['cafe', m] as const), ...chips.map((m) => ['chips', m] as const)]) test(`${kind} model ${m.name} is sound and its file matches`, () => { assert.deepEqual(checkModel(m).issues.filter((i) => i.level === 'error'), []); assert.deepEqual(JSON.parse(readFileSync(`library/${kind}/models/${m.name}.json`, 'utf8')), JSON.parse(JSON.stringify(m))); });
+for (const n of ['starship', 'tra-sua', 'thanh-ram']) test(`every shot of ${n} builds`, () => { const d = JSON.parse(readFileSync(`stories/${n}/film.json`, 'utf8')) as FilmDoc; assert.deepEqual(validateFilm(d), []); for (const s of d.shots) assert.ok(frameAt(buildScene(s.scene as SceneDoc), (s.length ?? 1) / 2).items.length); });
+for (const n of ['starship', 'tra-sua', 'thanh-ram']) test(`${n} matches its recipe`, { skip: !existsSync(`stories/${n}/voice/clone`) && 'no recordings here' }, async () => { const { film } = await import(`../stories/${n}/shots.ts`); assert.deepEqual(JSON.parse(readFileSync(`stories/${n}/film.json`, 'utf8')), JSON.parse(JSON.stringify(film))); });
 test('a take is trimmed to the speech in it, in a room that is never quite silent', () => {
   const r = new Rng('room'), raw = talk([[1, 2]], 3.5).map((v) => v + (r.range(-1, 1)) * 0.003), out = trim({ rate: RATE, data: raw }); assert.ok(out.length / RATE > 0.95 && out.length / RATE < 1.3, `${out.length / RATE}`);
   assert.equal(takeIssue({ rate: RATE, data: raw }), null); assert.equal(takeIssue({ rate: RATE, data: new Float32Array(RATE) }), 'quiet'); assert.equal(takeIssue({ rate: RATE, data: new Float32Array(100) }), 'short'); assert.equal(takeIssue({ rate: RATE, data: new Float32Array(RATE).fill(1) }), 'loud');

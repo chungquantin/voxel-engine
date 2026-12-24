@@ -1,0 +1,1 @@
+{"voxel":1,"kind":"model","name":"coin","note":"A gold coin on its edge, 14 across.","paints":{"gold":{"ramp":["#d9a035","#f2c04a","#ffd873"]}},"parts":[{"name":"body","shapes":[{"shape":"disc","at":[0,7,0],"r":7,"h":2,"axis":"z","paint":"gold"},{"shape":"box","at":[-1,4,2],"size":[2,6,1],"paint":"gold"}]}],"rules":{"floats":true}}
