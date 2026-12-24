@@ -2,3 +2,5 @@ node_modules/
 /dist/
 /out/
 .DS_Store
+# Draft voices and recordings stay on the machine that made them.
+/stories/*/voice/

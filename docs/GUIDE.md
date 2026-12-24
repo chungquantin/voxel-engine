@@ -90,6 +90,16 @@ A film is shots cut together, with words on top:
 - Moods: `studio day dawn dusk night`, or `{ "base": "dusk", "lamps": 2 }`.
 - After `shot`, read `seen` and `hidden`: they say how much of the picture each actor fills, where it is, and who cannot be seen.
 
+### A film told by a voice
+
+1. Write the lines, one per shot, as `{ name, text }`. `SpaceX{xờ pây ích}` shows the first and says the second.
+2. `speak(lines, dir)` reads them with the Mac's own voice, as a draft. Apple allows that voice for personal use only, so put a real recording over each `.wav`, same name, before publishing for a business.
+3. `heard(lines, dir)` gives the length of each recording and the time of every word. Set shot lengths and the key moments from those, and a new recording recuts the film by itself.
+4. Put the recordings in `sound.voice` (`{ shot, from, file }`). Music and effects are turned down under them; `under` says how far.
+5. Captions with style `told` and a `mark` light up the word being said; `groups(words)` splits a line into readable pieces. Style `note` is small print, for a source.
+
+`stories/starship/` is a full example, with its sources written down. Run `narrate.ts` there once before `build.ts`; recordings are not in the repository. The rocket and tower are in `library/space/README.md`.
+
 For stories set today there is a ready library of people, rooms and street things: `library/modern/README.md`.
 
 ## A game

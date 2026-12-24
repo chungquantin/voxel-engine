@@ -1,0 +1,1 @@
+{"voxel":1,"kind":"model","name":"hard-hat","note":"A yellow hard hat, set down.","paints":{"y":{"ramp":["#d9a326","#f2bf3b","#ffd25e"]}},"parts":[{"name":"body","shapes":[{"shape":"ball","at":[0,1,0],"r":[5,5,6],"paint":"y"},{"shape":"box","at":[-7,-8,-8],"size":[14,8,16],"mode":"cut"},{"shape":"disc","at":[0,0,1],"r":7,"h":1,"paint":"y"}]}]}

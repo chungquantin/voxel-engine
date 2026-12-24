@@ -1,0 +1,1 @@
+{"voxel":1,"kind":"model","name":"traffic-cone","note":"An orange cone.","paints":{"o":{"ramp":["#e0662c","#f47d3f"]},"w":"#f4f1ea"},"parts":[{"name":"body","shapes":[{"shape":"box","at":[-4,0,-4],"size":[8,1,8],"paint":"o"},{"shape":"disc","at":[0,1,0],"r":3,"h":11,"paint":"o","r2":1},{"shape":"disc","at":[0,5,0],"r":3,"h":2,"paint":"w","mode":"tint"}]}]}

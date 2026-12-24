@@ -9,13 +9,13 @@ import { letter, type Lettering } from './out/text.ts';
 export interface FilmDoc { voxel: 1; kind: 'film'; name: string; note?: string; size?: [number, number]; fps?: number; shots: ShotDoc[]; captions?: Caption[]; sound?: SoundDoc }
 export interface ShotDoc { name: string; scene: SceneDoc | string; /** Seconds into the scene to start. */ from?: number; /** Seconds; the scene's own length unless given. */ length?: number; /** Seconds of coming out of, and going into, black. */ fadeIn?: number; fadeOut?: number }
 /** Words on the picture. Give the shot it belongs to and seconds within that shot; it may run on into the next ones. */
-export interface Caption { shot: string; from?: number; to: number; text: string; /** line: spoken over the picture. left, right: messages. title: large. */ style?: 'line' | 'left' | 'right' | 'title'; /** Height of its middle, 0 top to 1 bottom. */ at?: number }
+export interface Caption { shot: string; from?: number; to: number; text: string; /** line: spoken over the picture. left, right: messages. title: large. told: follows a voice, one word lit. note: small print, such as a source. */ style?: 'line' | 'left' | 'right' | 'title' | 'told' | 'note'; /** told: the word being said, counted from 0. */ mark?: number; /** Height of its middle, 0 top to 1 bottom. */ at?: number }
 
 export const lengthOf = (s: ShotDoc) => s.length ?? (typeof s.scene === 'string' ? 3 : s.scene.length ?? 3);
 export function validateFilm(d: FilmDoc): Issue[] {
   const out: Issue[] = [], err = (path: string, code: string, message: string) => { out.push({ level: 'error', code, path, message }); }; if (!Array.isArray(d.shots) || !d.shots.length) { err('shots', 'MISSING', 'needs a list of shots.'); return out; } const names = d.shots.map((s) => s.name);
   d.shots.forEach((s, i) => { if (!s.name || names.indexOf(s.name) !== i) err(`shots[${i}].name`, 'BAD_NAME', 'needs a name no other shot has.'); if (!s.scene) err(`shots[${i}].scene`, 'MISSING', 'needs a scene or a path to one.'); if (!(lengthOf(s) > 0)) err(`shots[${i}].length`, 'BAD_LENGTH', 'must be above 0 seconds.'); });
-  (d.captions ?? []).forEach((c, i) => { const p = `captions[${i}]`; if (!names.includes(c.shot)) err(`${p}.shot`, 'UNKNOWN_SHOT', `no shot called "${c.shot}". Use one of: ${names.join(', ')}.`); if (!c.text) err(`${p}.text`, 'MISSING', 'needs text.'); if (!(c.to > (c.from ?? 0))) err(`${p}.to`, 'BAD_TIME', 'must be after from.'); if (c.style && !['line', 'left', 'right', 'title'].includes(c.style)) err(`${p}.style`, 'UNKNOWN_STYLE', 'use line, left, right or title.'); }); if (d.sound) soundIssues(d.sound, names, err); return out;
+  (d.captions ?? []).forEach((c, i) => { const p = `captions[${i}]`; if (!names.includes(c.shot)) err(`${p}.shot`, 'UNKNOWN_SHOT', `no shot called "${c.shot}". Use one of: ${names.join(', ')}.`); if (!c.text) err(`${p}.text`, 'MISSING', 'needs text.'); if (!(c.to > (c.from ?? 0))) err(`${p}.to`, 'BAD_TIME', 'must be after from.'); if (c.style && !['line', 'left', 'right', 'title', 'told', 'note'].includes(c.style)) err(`${p}.style`, 'UNKNOWN_STYLE', 'use line, left, right, title, told or note.'); }); if (d.sound) soundIssues(d.sound, names, err); return out;
 }
 export interface Cut { shot: number; name: string; from: number; length: number }
 export function cuts(d: FilmDoc): Cut[] { let t = 0; return d.shots.map((s, shot) => { const c = { shot, name: s.name, from: t, length: lengthOf(s) }; t += c.length; return c; }); }
@@ -31,7 +31,7 @@ export async function* reel(d: FilmDoc, times: number[], o: Options & { captions
     for (; sent < jobs.length; ) {
       while (!got.has(sent)) { if (failed) throw failed; await new Promise<void>((r) => (wake = r)); } const p = got.get(sent)!, t = times[sent], c = list[jobs[sent].shot], s = d.shots[c.shot], at = t - c.from; got.delete(sent); sent++; feed();
       const dim = Math.min(1, s.fadeIn ? at / s.fadeIn : 1, s.fadeOut ? (c.length - at) / s.fadeOut : 1); if (dim < 1) { const k = Math.max(0, dim); for (let i = 0; i < p.data.length; i += 4) { p.data[i] *= k; p.data[i + 1] *= k; p.data[i + 2] *= k; } }
-      spans.forEach(([a, b], i) => { if (t >= a && t < b) lay(p, art[i], Math.min(1, (t - a) / 0.2, (b - t) / 0.2)); }); yield p;
+      spans.forEach(([a, b], i) => { if (t >= a && t < b) lay(p, art[i], words[i].style === 'told' ? 1 : Math.min(1, (t - a) / 0.2, (b - t) / 0.2)); }); yield p;
     }
   } finally { for (const w of pool) void w.terminate(); }
 }

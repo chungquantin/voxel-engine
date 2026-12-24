@@ -1,0 +1,1 @@
+{"voxel":1,"kind":"model","name":"stage","note":"A plain floor, 24 blocks wide.","paints":{"floor":{"ramp":["#4a4f63","#535970","#5b627a"],"style":"tile","grain":8}},"parts":[{"name":"body","shapes":[{"shape":"box","at":[-96,0,-80],"size":[192,4,120],"paint":"floor"}]}],"rules":{"tris":120000}}

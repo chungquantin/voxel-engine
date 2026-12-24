@@ -1,13 +1,16 @@
 import type { FilmDoc } from '../film.ts';
 import { cuts } from '../film.ts';
 import { Rng } from '../core/rng.ts';
+import { readWav } from './voice.ts';
 import { RATE, SOUNDS, VOICES, filter, pitch, reverb, silence, type Stereo } from './make.ts';
 
 /** One sound in a film. A bed (rain, crickets) needs `to`; the others play once at `from`. */
 export interface Cue { shot: string; /** Seconds within the shot. A bed's `to` may run on into later shots. */ from?: number; to?: number; sound: string; /** 1 is normal. */ volume?: number; /** -1 left to 1 right. */ pan?: number; /** Seconds a bed takes to come in and go out, 0.4 unless given. */ fade?: number }
 /** A piece of music that starts at a shot. Notes are [beat, note, beats, loudness 0 to 1]. */
 export interface Tune { shot: string; from?: number; /** Seconds from its start where it is faded away; it rings out by itself unless given. */ stop?: number; fade?: number; bpm: number; volume?: number; tracks: { voice: string; volume?: number; notes: [beat: number, note: string, beats: number, loud?: number][] }[] }
-export interface SoundDoc { cues?: Cue[]; music?: Tune[]; /** How loud the whole film is, LUFS; -16 suits phones. */ loudness?: number }
+/** A recording of someone telling the story, .wav, beside the film. */
+export interface Line { shot: string; from?: number; file: string; volume?: number }
+export interface SoundDoc { /** Told lines. Everything else is turned down under them. */ voice?: Line[]; /** What is left of the rest while someone speaks, 0 to 1; 0.42 unless given. */ under?: number; cues?: Cue[]; music?: Tune[]; /** How loud the whole film is, LUFS; -16 suits phones. */ loudness?: number }
 
 /** The whole film's sound, in stereo, brought to one loudness. */
 export function mix(d: FilmDoc): { sound: Stereo; loudness: number; peak: number } {
@@ -19,6 +22,13 @@ export function mix(d: FilmDoc): { sound: Stereo; loudness: number; peak: number
   for (const tune of doc.music ?? []) {
     const t0 = start(tune.shot) + (tune.from ?? 0), beat = 60 / tune.bpm, dry = silence(total), r = new Rng(tune.shot); for (const tr of tune.tracks) for (const [b, n, beats, loud] of tr.notes) { const t = t0 + b * beat + r.range(0, 0.012); if (t < total) VOICES[tr.voice].play(dry, t, pitch(n)!, beats * beat, (loud ?? 0.6) * (tr.volume ?? 1), r); }
     const wet = reverb(dry, 2.4), g = tune.volume ?? 1, stop = tune.stop === undefined ? Infinity : t0 + tune.stop, fade = tune.fade ?? 0.6; for (const ch of [0, 1]) for (let i = 0; i < len; i++) { const e = Math.max(0, Math.min(1, 1 - (i / RATE - stop) / fade)); if (e) out[ch][i] += (dry[ch][i] + wet[ch][i] * 0.5) * g * e; }
+  }
+  if (doc.voice?.length) {
+    const talk = new Float32Array(len), low = doc.under ?? 0.42, busy = new Uint8Array(len);
+    for (const l of doc.voice) { const w = readWav(l.file), at = Math.round((start(l.shot) + (l.from ?? 0)) * RATE), n = Math.min(len - at, Math.floor((w.data.length / w.rate) * RATE)), one = new Float32Array(Math.max(0, n)); for (let i = 0; i < n; i++) { const u = (i / RATE) * w.rate, k = Math.floor(u), f = u - k; one[i] = w.data[k] * (1 - f) + (w.data[k + 1] ?? 0) * f; }
+      const g = 10 ** ((-19 - loudness([one, one])) / 20) * (l.volume ?? 1); for (let i = 0; i < n; i++) { talk[at + i] += one[i] * (Number.isFinite(g) ? g : 1); busy[at + i] = 1; } }
+    // Down before the first word, back up after the last.
+    let e = 1; const ease = 1 - Math.exp(-1 / (0.16 * RATE)), early = Math.round(0.2 * RATE); for (let i = 0; i < len; i++) { e += ((busy[Math.min(len - 1, i + early)] || busy[i] ? low : 1) - e) * ease; for (const c of [0, 1]) out[c][i] = out[c][i] * e + talk[i]; }
   }
   list.forEach((c) => { const s = d.shots[c.shot]; if (c.shot === list.length - 1 && s.fadeOut) { const a = Math.round((c.from + c.length - s.fadeOut) * RATE); for (const ch of out) for (let i = a; i < len; i++) ch[i] *= Math.cos((((i - a) / (len - a)) * Math.PI) / 2); } });
   // Loud moments are pressed down, not cut off, so nothing crackles.
@@ -43,6 +53,7 @@ export { filter };
 /** Mistakes in a film's sound, said where they are. */
 export function soundIssues(d: SoundDoc, shots: string[], err: (path: string, code: string, message: string) => void) {
   const shot = (p: string, s: string) => { if (!shots.includes(s)) err(`${p}.shot`, 'UNKNOWN_SHOT', `no shot called "${s}". Use one of: ${shots.join(', ')}.`); };
+  (d.voice ?? []).forEach((l, i) => { const p = `sound.voice[${i}]`; shot(p, l.shot); if (!l.file) err(`${p}.file`, 'MISSING', 'needs a .wav file.'); });
   (d.cues ?? []).forEach((c, i) => { const p = `sound.cues[${i}]`, m = Object.hasOwn(SOUNDS, c.sound) ? SOUNDS[c.sound] : null; shot(p, c.shot); if (!m) err(`${p}.sound`, 'UNKNOWN_SOUND', `no sound called "${c.sound}". Use one of: ${Object.keys(SOUNDS).join(', ')}.`); else if (!m.long && !((c.to ?? 0) > (c.from ?? 0))) err(`${p}.to`, 'BAD_TIME', `"${c.sound}" goes on until told to stop: give a to after from.`); });
   (d.music ?? []).forEach((t, i) => { const p = `sound.music[${i}]`; shot(p, t.shot); if (!(t.bpm > 0)) err(`${p}.bpm`, 'BAD_TEMPO', 'must be above 0.'); t.tracks.forEach((r, j) => { if (!Object.hasOwn(VOICES, r.voice)) err(`${p}.tracks[${j}].voice`, 'UNKNOWN_VOICE', `use one of: ${Object.keys(VOICES).join(', ')}.`); r.notes.forEach(([b, n, l], k) => { if (pitch(n) === null) err(`${p}.tracks[${j}].notes[${k}]`, 'BAD_NOTE', `"${n}" is not a note. Write them like C4, F#5 or Bb3.`); else if (!(b >= 0 && l > 0)) err(`${p}.tracks[${j}].notes[${k}]`, 'BAD_TIME', 'needs a beat from 0 and a length above 0.'); }); }); });
 }
