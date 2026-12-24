@@ -17,9 +17,10 @@ export async function loadDoc(path: string, o: { seed?: number; code?: boolean }
   try { return JSON.parse(text); } catch (e) { return fail(path, 'BAD_JSON', (e as Error).message); }
 }
 /** Puts the documents a scene names by path into the scene itself, so it can be sent anywhere. */
-export async function settle(doc: Doc, from: string, o: { seed?: number; code?: boolean; allow?: (path: string) => string } = {}): Promise<Doc> {
+export async function settle(doc: Doc, from: string, o: { seed?: number; code?: boolean; allow?: (path: string) => string; once?: Map<string, Doc> } = {}): Promise<Doc> {
+  if (doc?.kind === 'film') { const once = o.once ?? new Map<string, Doc>(), shots = []; for (const s of doc.shots ?? []) { let at = from, d: Doc = s.scene as SceneDoc; if (typeof s.scene === 'string') { at = resolve(dirname(resolve(from)), s.scene); if (o.allow) at = o.allow(at); d = await loadDoc(at, o); } if (d?.kind !== 'scene') fail(`shots.${s.name}`, 'NOT_A_SCENE', 'needs a scene.'); shots.push({ ...s, scene: (await settle(d, at, { ...o, once })) as SceneDoc }); } return { ...doc, shots }; }
   if (doc?.kind !== 'scene' && doc?.kind !== 'game') return doc; const models: SceneDoc['models'] = {};
-  for (const [k, v] of Object.entries(doc.models ?? {})) { if (typeof v !== 'string') { models[k] = v; continue; } const p = resolve(dirname(resolve(from)), v); const m = await loadDoc(o.allow ? o.allow(p) : p, o); if (m.kind !== 'model') fail(`models.${k}`, 'NOT_A_MODEL', `${v} is a ${(m as Doc)?.kind ?? 'thing without a kind'}, not a model.`); models[k] = m as ModelDoc; }
+  for (const [k, v] of Object.entries(doc.models ?? {})) { if (typeof v !== 'string') { models[k] = v; continue; } const p = resolve(dirname(resolve(from)), v); const m = o.once?.get(p) ?? await loadDoc(o.allow ? o.allow(p) : p, o); o.once?.set(p, m); if (m.kind !== 'model') fail(`models.${k}`, 'NOT_A_MODEL', `${v} is a ${(m as Doc)?.kind ?? 'thing without a kind'}, not a model.`); models[k] = m as ModelDoc; }
   return { ...doc, models };
 }
 /** A game is a .json document, which holds no code, or a module that exports one with extra parts, or a Game written by hand. */

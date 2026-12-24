@@ -15,4 +15,4 @@ test('a lamp in a room lights only that room', () => {
   const at = (d: SceneDoc, side: number) => { const r: any = render(frameAt(buildScene(d), 0), { width: 120, height: 120, fine: 1 }), px = r.data; let sum = 0; for (let y = 50; y < 70; y++) for (let x = 60 + side * 20 - 5; x < 60 + side * 20 + 5; x++) sum += px[(y * 120 + x) * 4]; return sum / 200; };
   assert.ok(at(doc(), 1) > at(doc([room]), 1) + 10, `${at(doc(), 1)} ${at(doc([room]), 1)}`); assert.ok(Math.abs(at(doc(), -1) - at(doc([room]), -1)) < 1);
 });
-for (const n of readdirSync('stories/don-cuoi').filter((f) => f.endsWith('.json'))) test(`story scene ${n} builds`, async () => { const f = `stories/don-cuoi/${n}`, s = (await settle(await loadDoc(f), f)) as SceneDoc; assert.ok(frameAt(buildScene(s), 0.5).items.length > 60); });
+for (const n of readdirSync('stories/don-cuoi').filter((f) => f.endsWith('.json') && f !== 'film.json')) test(`story scene ${n} builds`, async () => { const f = `stories/don-cuoi/${n}`, s = (await settle(await loadDoc(f), f)) as SceneDoc; assert.ok(frameAt(buildScene(s), 0.5).items.length > 60); });

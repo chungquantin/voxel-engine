@@ -55,7 +55,11 @@ export interface ModelDoc {
   rules?: { tris?: number; floats?: boolean };
 }
 
-export interface Mood { sun: string; power: number; /** Where the sun is: degrees around, degrees up. */ from: [number, number]; sky: string; earth: string; fill: number; back: [string, string]; /** Strength of lamps, windows and flames. */ lamps: number; fog?: number }
+export interface Mood { sun: string; power: number; /** Where the sun is: degrees around, degrees up. */ from: [number, number]; sky: string; earth: string; fill: number; back: [string, string]; /** Strength of lamps, windows and flames. */ lamps: number; fog?: number;
+  /** Lamps cast shadows, this dark: 0 to 1. The five that matter most to the view do. */ shade?: number;
+  /** Rain on the ground: lamps and signs are mirrored in it, 0 to 1. */ wet?: number;
+  /** Air that catches light around lamps, 0 to 1. */ haze?: number;
+  /** Brighter above 1, darker below. */ expose?: number }
 export interface Actor {
   id: string; model: string;
   at?: Track<Vec3>;
@@ -72,7 +76,7 @@ export interface Actor {
   /** Place many copies at random. `clear` is the gap to leave between their edges and anything else, in blocks. */
   scatter?: { count: number; area: [number, number, number, number]; seed?: number; clear?: number; size?: [number, number] };
 }
-export interface Camera { target?: Track<Vec3>; /** Blocks from the target to the edge of the view. */ radius?: Track<number>; turn?: Track<number>; tilt?: Track<number>; /** Degrees; 0 is flat, with no perspective. */ fov?: number; /** Keep this actor in the middle. */ follow?: string }
+export interface Camera { target?: Track<Vec3>; /** Blocks from the target to the edge of the view. */ radius?: Track<number>; turn?: Track<number>; tilt?: Track<number>; /** Degrees; 0 is flat, with no perspective. */ fov?: number; /** Keep this actor in the middle. */ follow?: string; /** Soften what is nearer or farther than the target, 0 to 1. Good for faces. */ blur?: Track<number> }
 export interface SceneDoc {
   voxel: 1; kind: 'scene'; name: string; note?: string;
   /** Name to a document, or to a path beside this file. */
@@ -83,7 +87,7 @@ export interface SceneDoc {
   /** Closed boxes in blocks, [x0, y0, z0, x1, y1, z1]. A lamp inside one lights only what is inside it, so light does not pass through floors. */
   rooms?: [number, number, number, number, number, number][];
 }
-export type Doc = ModelDoc | SceneDoc | import('../engine/project.ts').GameDoc;
+export type Doc = ModelDoc | SceneDoc | import('../engine/project.ts').GameDoc | import('../film.ts').FilmDoc;
 
 /** One thing worth telling the author. `path` points into the document and `fix` says what to do about it. */
 export interface Issue { level: 'error' | 'warn'; code: string; path: string; message: string; fix?: string }

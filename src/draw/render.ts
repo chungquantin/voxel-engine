@@ -2,6 +2,7 @@ import { linear, type Rgb } from '../core/color.ts';
 import { cross, dot, RAD, sub, unit, type Vec3 } from '../core/math.ts';
 import { FACES, mesh, SHADE } from '../core/mesh.ts';
 import type { Frame, View } from '../core/scene.ts';
+import { mist, reaches, shadeOf } from './shade.ts';
 
 /**
  * Draws a frame with the processor alone: no browser, no graphics card, the same picture on every machine. First it finds which face
@@ -78,7 +79,9 @@ export function render(f: Frame, o: Options): Picture {
     return r / 9;
   };
 
-  const sunC = linear(mood.sun).map((c) => c * mood.power) as Rgb, sky = linear(mood.sky).map((c) => c * mood.fill) as Rgb, earth = linear(mood.earth).map((c) => c * mood.fill) as Rgb, top = linear(mood.back[0]), low = linear(mood.back[1]), lamps = f.lamps.filter((l) => l.power * mood.lamps > 0.01), glowW = Math.ceil(W / 8), glowH = Math.ceil(H / 8), bloom = new Float32Array(glowW * glowH * 3);
+  const sunC = linear(mood.sun).map((c) => c * mood.power) as Rgb, sky = linear(mood.sky).map((c) => c * mood.fill) as Rgb, earth = linear(mood.earth).map((c) => c * mood.fill) as Rgb, top = linear(mood.back[0]), low = linear(mood.back[1]), lamps = f.lamps.filter((l) => l.power * mood.lamps > 0.01 && Math.hypot(...sub(l.at, mid)) < f.view.radius * 2.2 * Math.max(1, o.height / o.width) + 6), glowW = Math.ceil(W / 8), glowH = Math.ceil(H / 8), bloom = new Float32Array(glowW * glowH * 3);
+  const shade = mood.shade ?? 0, wet = mood.wet ?? 0, haze = (mood.haze ?? 0) * 0.05 * mood.lamps, expose = mood.expose ?? 1, soften = f.view.blur ?? 0, off = soften ? new Float32Array(o.width * o.height) : null;
+  const weigh = (l: (typeof lamps)[number]) => { const v = sub(l.at, mid); return l.power / (1 + dot(v, v) * 0.3); }, dims = new Map(shade ? [...lamps].sort((a, b) => weigh(b) - weigh(a)).slice(0, 5).map((l) => [l, shadeOf(l, s, fill)]) : []), shades = lamps.map((l) => dims.get(l) ?? null);
   const out = new Float32Array(o.width * o.height * 4), share = new Uint32Array(f.items.length), box = f.items.map(() => [1e9, 1e9, -1, -1]), fog = mood.fog ?? 0;
   // Each face is lit once per finished pixel, however many samples it covers there: edges stay smooth and flat areas cost a quarter.
   const N = fine * fine, face = new Int32Array(N), many = new Int32Array(N), first = new Int32Array(N);
@@ -88,7 +91,7 @@ export function render(f: Frame, o: Options): Picture {
       const to = (Y * o.width + X) * 4; let kinds = 0;
       for (let b = 0; b < fine; b++) for (let a = 0; a < fine; a++) { const i = (Y * fine + b) * W + X * fine + a, q = who[i]; let k = 0; while (k < kinds && face[k] !== q) k++; if (k === kinds) { face[k] = q; many[k] = 0; first[k] = i; kinds++; } many[k]++; }
       for (let j = 0; j < kinds; j++) {
-        const q = face[j], part = many[j] / N, i = first[j]; if (q < 0) { if (!o.clear) { out[to] += bg0 * part; out[to + 1] += bg1 * part; out[to + 2] += bg2 * part; } continue; }
+        const q = face[j], part = many[j] / N, i = first[j]; if (q < 0) { if (off) off[Y * o.width + X] += part; if (!o.clear) { let h0 = 0, h1 = 0, h2 = 0; if (haze) { const vx = (X + 0.5 - o.width / 2) / (kx / fine), vy = (o.height / 2 - Y - 0.5) / (kx / fine), g0 = ahead[0] + right[0] * vx + up[0] * vy, g1 = ahead[1] + right[1] * vx + up[1] * vy, g2 = ahead[2] + right[2] * vx + up[2] * vy, g = Math.hypot(g0, g1, g2); if (!flat) for (const l of lamps) { const k = mist(eye[0], eye[1], eye[2], g0 / g, g1 / g, g2 / g, L.dist * 3, l) * l.power * haze; h0 += l.rgb[0] * k; h1 += l.rgb[1] * k; h2 += l.rgb[2] * k; } } out[to] += (bg0 + film(h0)) * part; out[to + 1] += (bg1 + film(h1)) * part; out[to + 2] += (bg2 + film(h2)) * part; } continue; }
         const y = Math.floor(i / W), x = i - y * W, d = flat ? -near[i] : 1 / near[i], vx = (x + 0.5 - W / 2) / kx, vy = (H / 2 - y - 0.5) / kx, m = flat ? 1 : d, px = eye[0] + ahead[0] * d + (right[0] * vx + up[0] * vy) * m, py = eye[1] + ahead[1] * d + (right[1] * vx + up[1] * vy) * m, pz = eye[2] + ahead[2] * d + (right[2] * vx + up[2] * vy) * m;
         const n = q * 3, nx = s.nrm[n], ny = s.nrm[n + 1], nz = s.nrm[n + 2], cr = s.rgb[n], cg = s.rgb[n + 1], cb = s.rgb[n + 2], w = s.owner[q], bx = box[w]; share[w] += many[j]; if (X < bx[0]) bx[0] = X; if (Y < bx[1]) bx[1] = Y; if (X > bx[2]) bx[2] = X; if (Y > bx[3]) bx[3] = Y; let r = 0, gg = 0, b = 0;
         if (s.glow[q]) {
@@ -100,14 +103,21 @@ export function render(f: Frame, o: Options): Picture {
           const A = q * 4, ao = (SHADE[s.ao[A]] * (1 - u) + SHADE[s.ao[A + 1]] * u) * (1 - v) + (SHADE[s.ao[A + 3]] * (1 - u) + SHADE[s.ao[A + 2]] * u) * v;
           const nl = nx * sun[0] + ny * sun[1] + nz * sun[2], k = nl > 0 ? (nl * lit(px, py, pz, n)) / 1.6 : 0, h = ny * 0.5 + 0.5;
           let l0 = sunC[0] * k + earth[0] + (sky[0] - earth[0]) * h, l1 = sunC[1] * k + earth[1] + (sky[1] - earth[1]) * h, l2 = sunC[2] * k + earth[2] + (sky[2] - earth[2]) * h;
-          for (const l of lamps) { const ax = l.at[0] - px, ay = l.at[1] - py, az = l.at[2] - pz, dd = ax * ax + ay * ay + az * az; if (dd > 36) continue; const q = l.room; if (q && (px + nx * 0.02 < q[0] || py + ny * 0.02 < q[1] || pz + nz * 0.02 < q[2] || px + nx * 0.02 > q[3] || py + ny * 0.02 > q[4] || pz + nz * 0.02 > q[5])) continue; const dl = Math.sqrt(dd) || 1, face = Math.max(0, (nx * ax + ny * ay + nz * az) / dl) * 0.85 + 0.15, e = 1 - dd / 36, kk = (l.power * mood.lamps * 1.35 * face * e * e) / (0.45 + dd); l0 += l.rgb[0] * kk; l1 += l.rgb[1] * kk; l2 += l.rgb[2] * kk; }
+          for (let li = 0; li < lamps.length; li++) { const l = lamps[li], ax = l.at[0] - px, ay = l.at[1] - py, az = l.at[2] - pz, dd = ax * ax + ay * ay + az * az; if (dd > 36) continue; const q = l.room; if (q && (px + nx * 0.02 < q[0] || py + ny * 0.02 < q[1] || pz + nz * 0.02 < q[2] || px + nx * 0.02 > q[3] || py + ny * 0.02 > q[4] || pz + nz * 0.02 > q[5])) continue; const dl = Math.sqrt(dd) || 1, face = Math.max(0, (nx * ax + ny * ay + nz * az) / dl) * 0.85 + 0.15, e = 1 - dd / 36, sh = shades[li], kk = ((l.power * mood.lamps * 1.35 * face * e * e) / (0.45 + dd)) * (sh ? 1 - shade * (1 - reaches(sh, px + nx * 0.03, py + ny * 0.03, pz + nz * 0.03)) : 1); l0 += l.rgb[0] * kk; l1 += l.rgb[1] * kk; l2 += l.rgb[2] * kk; }
           r = cr * l0 * ao; gg = cg * l1 * ao; b = cb * l2 * ao;
+          // Wet ground: a lamp's mirror image, drawn out toward the eye and broken up cell by cell.
+          if (wet && ny > 0.9) { const ex = px - eye[0], ey = py - eye[1], ez = pz - eye[2], el = Math.hypot(ex, ey, ez), cx = Math.floor(px * 16), cz = Math.floor(pz * 16), j1 = (((cx * 73856093) ^ (cz * 19349663)) >>> 0) % 97 / 97 - 0.5, j2 = (((cx * 83492791) ^ (cz * 29986577)) >>> 0) % 89 / 89 - 0.5, R0 = ex / el + j1 * 0.05, R1 = -ey / el, R2 = ez / el + j2 * 0.05, sheen = wet * (0.35 + 0.65 * (1 - R1) ** 2); r += low[0] * sheen * 0.12; gg += low[1] * sheen * 0.12; b += low[2] * sheen * 0.12;
+            for (const l of lamps) { if (l.room) continue; const ax = l.at[0] - px, ay = l.at[1] - py, az = l.at[2] - pz, k = ax * R0 + ay * R1 + az * R2; if (k <= 0 || k > 16) continue; const d0 = ax - R0 * k, d1 = ay - R1 * k, d2 = az - R2 * k, flatten = (d0 * d0 + d2 * d2) * 7 + d1 * d1 * 0.9, m = l.power * mood.lamps * sheen * 0.85 * Math.exp(-flatten); if (m > 0.002) { r += l.rgb[0] * m; gg += l.rgb[1] * m; b += l.rgb[2] * m; } } }
         }
         if (fog) { const k = 1 - Math.exp(-Math.max(0, d - L.dist) * fog); r += (bg0 - r) * k; gg += (bg1 - gg) * k; b += (bg2 - b) * k; }
+        if (haze) { const ex = px - eye[0], ey = py - eye[1], ez = pz - eye[2], el = Math.hypot(ex, ey, ez); for (const l of lamps) { const k = mist(eye[0], eye[1], eye[2], ex / el, ey / el, ez / el, el, l) * l.power * haze; r += l.rgb[0] * k; gg += l.rgb[1] * k; b += l.rgb[2] * k; } }
+        if (expose !== 1) { r *= expose; gg *= expose; b *= expose; }
+        if (off) off[Y * o.width + X] += part * Math.min(1, Math.max(0, (Math.abs(d - L.dist) / d) * 5.5 * soften - 0.12));
         out[to + 3] += part; out[to] += film(r) * part; out[to + 1] += film(gg) * part; out[to + 2] += film(b) * part;
       }
     }
   }
+  if (off) defocus(out, off, o.width, o.height, Math.max(1, Math.round((o.height / 170) * Math.min(1.5, soften * 1.5))));
   const soft = blur(bloom, glowW, glowH, Math.max(2, Math.round(H / 8 / 26))), data = new Uint8Array(o.width * o.height * 4);
   for (let y = 0, i = 0; y < o.height; y++) for (let x = 0; x < o.width; x++, i += 4) {
     const a = o.clear ? out[i + 3] : 1, u = Math.max(0, Math.min(glowW - 1.001, ((x + 0.5) * fine) / 8 - 0.5)), v = Math.max(0, Math.min(glowH - 1.001, ((y + 0.5) * fine) / 8 - 0.5)), ui = Math.floor(u), vi = Math.floor(v), fu = u - ui, fv = v - vi, e = (vi * glowW + ui) * 3;
@@ -126,6 +136,12 @@ function blur(a: Float32Array, w: number, h: number, r: number): Float32Array {
     [s, t] = [t, s];
   }
   return s;
+}
+/** Softens each pixel by how far out of focus it is. Sharp things never smear into the soft ones behind them. */
+function defocus(out: Float32Array, off: Float32Array, w: number, h: number, r: number) {
+  const W = Math.ceil(w / 2), H = Math.ceil(h / 2), col = new Float32Array(W * H * 3), sum = new Float32Array(W * H * 3); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, j = ((y >> 1) * W + (x >> 1)) * 3, k = off[i] + 1e-4; for (let c = 0; c < 3; c++) { col[j + c] += out[i * 4 + c] * k; sum[j + c] += k; } }
+  const A = blur(col, W, H, r), B = blur(sum, W, H, r);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, k = off[i]; if (k < 0.01) continue; const u = Math.max(0, Math.min(W - 1.001, (x + 0.5) / 2 - 0.5)), v = Math.max(0, Math.min(H - 1.001, (y + 0.5) / 2 - 0.5)), ui = Math.floor(u), vi = Math.floor(v), fu = u - ui, fv = v - vi, j = (vi * W + ui) * 3, D = W * 3; for (let c = 0; c < 3; c++) { const g = (a: Float32Array) => (a[j + c] * (1 - fu) + a[j + 3 + c] * fu) * (1 - fv) + (a[j + D + c] * (1 - fu) + a[j + D + 3 + c] * fu) * fv; out[i * 4 + c] += (g(A) / (g(B) || 1) - out[i * 4 + c]) * Math.min(1, k * 1.6); } }
 }
 /** Where a point in blocks lands in the picture. */
 export function project(v: View, w: number, h: number, p: Vec3): [number, number] { const L = lensOf(v, w, h), d = sub(p, L.eye), k = h / 2 / L.half / (L.flat ? 1 : dot(d, L.ahead)); return [w / 2 + dot(d, L.right) * k, h / 2 - dot(d, L.up) * k]; }

@@ -60,6 +60,22 @@ Give head and arms `"parent": "body"`. L is +x. Your own clip: `"wave": { "lengt
 - `on` stands an actor on another, so you never work out ground height. `turn: "path"` faces the way it walks. `hold: { "actor", "part" }` puts it in a hand.
 - `scatter: { "count", "area": [x0, z0, x1, z1], "seed", "clear", "size" }` places copies clear of the others and of where they walk.
 - `during: [from, to]` limits when an actor exists. Leave `camera` out and it frames the actors by itself.
+- **Film light.** `mood` can be `{ "base": "night", ... }` with `shade` (lamps cast shadows), `wet` (lamps mirrored in the ground), `haze` (air that catches light), each 0 to 1, and `expose` (1 is normal). The camera's `blur`, 0 to 1, softens what is nearer or farther than `target`; use it for faces. These four and `rooms` show in pictures and films, not in the browser.
+
+## Films
+
+A film is shots cut together, with words on top:
+
+```json
+{ "voxel": 1, "kind": "film", "name": "home", "size": [1080, 1920], "fps": 24,
+  "shots": [{ "name": "rain", "scene": "rain.json", "length": 4, "fadeIn": 0.5 }, { "name": "door", "scene": "door.json", "from": 1, "length": 3 }],
+  "captions": [{ "shot": "rain", "from": 0.5, "to": 3.5, "text": "Con ăn cơm chưa?", "style": "left" }] }
+```
+
+- `scene` is a path or a whole scene. `from` starts part way in. Shots have their own place, light and camera.
+- Caption `style`: `line` (default), `left` and `right` (message bubbles), `title`. `at` is the height of its middle, 0 top to 1 bottom. Any language works; drawing words needs a Mac.
+- Look first: `film home.json --sheet all.png` puts the middle of every shot in one picture; `--at 0.1` and `--at 0.9` show how each starts and ends. `--shots rain,door` picks some. Then `film home.json --out home.mp4`.
+- `stories/don-cuoi/shots.ts` is a full example: 19 shots, 11 of them inside one building.
 - `rooms: [[x0, y0, z0, x1, y1, z1], ...]` in blocks: a lamp inside such a box lights only what is inside it. Without it, light passes through walls and floors. Pictures and clips only, not the browser.
 - Moods: `studio day dawn dusk night`, or `{ "base": "dusk", "lamps": 2 }`.
 - After `shot`, read `seen` and `hidden`: they say how much of the picture each actor fills, where it is, and who cannot be seen.

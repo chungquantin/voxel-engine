@@ -1,0 +1,1 @@
+{"voxel":1,"kind":"model","name":"moon","note":"The moon. Stand it far behind.","paints":{"moon":{"ramp":["#dfe8ff","#f6f9ff"],"glow":true}},"parts":[{"name":"body","shapes":[{"shape":"disc","at":[0,14,0],"r":14,"h":2,"paint":"moon","axis":"z"}]}],"rules":{"floats":true}}

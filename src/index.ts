@@ -12,3 +12,4 @@ export { play, viewer, checkGame, type Game, type Command, type Order, type Play
 export { gameOf, Engine, type Mod, type Thing, type World } from './engine/world.ts';
 export { validateGame, COMPONENTS, ACTS, EVENTS, type GameDoc } from './engine/project.ts';
 export { playtest, why, botPlay, reference, withChange } from './engine/study.ts';
+export type { Caption, FilmDoc, ShotDoc } from './film.ts';

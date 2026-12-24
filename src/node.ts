@@ -9,6 +9,7 @@ export { render, project, type Options, type Picture, type Seen } from './draw/r
 export { sheet, sprites, type SpriteAtlas } from './draw/sheet.ts';
 export { apng, png } from './draw/png.ts';
 export { gif } from './draw/gif.ts';
+export { cuts, reel, validateFilm, type Caption, type FilmDoc, type ShotDoc } from './film.ts';
 export { mp4 } from './out/mp4.ts';
 export { toGlb } from './out/glb.ts';
 export { fromVox, toVox } from './out/vox.ts';

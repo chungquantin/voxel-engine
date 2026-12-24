@@ -19,7 +19,7 @@ export const MOODS: Record<string, Mood> = {
 /** A light made by glowing voxels. */
 export interface Lamp { at: Vec3; rgb: Rgb; power: number; /** Lights nothing outside this box. */ room?: number[] }
 export interface Item { actor: string; model: Model; parts: Mat4[]; team: Rgb }
-export interface View { target: Vec3; radius: number; turn: number; tilt: number; fov: number }
+export interface View { target: Vec3; radius: number; turn: number; tilt: number; fov: number; blur?: number }
 export interface Frame { items: Item[]; lamps: Lamp[]; view: View; mood: Mood }
 export interface Scene { doc: SceneDoc; models: Record<string, Model>; placed: Actor[]; mood: Mood; length: number; fps: number; size: [number, number]; still: View }
 
@@ -89,7 +89,7 @@ export function frameAt(s: Scene, t: number): Frame {
     const parts = poseModel(m, clip, since(a.clip, t) * (a.speed ?? 1) + (a.id.includes('#') ? new Rng(a.id).next() * 3 : 0), root), it: Item = { actor: a.id, model: m, parts, team: linear(a.team ?? '#d9574a') };
     items.push(it); by.set(a.id, it); for (const l of lampsOf(m)) { const at = apply(parts[l.part], ...l.at), room = s.doc.rooms?.find((r) => at.every((v, i) => v >= r[i] && v <= r[i + 3])); lamps.push({ at, rgb: l.rgb, power: l.power * k, ...(room ? { room } : {}) }); }
   }
-  const c = s.doc.camera ?? {}, v = s.still, view: View = { target: [...valueAt(c.target, t, v.target)] as Vec3, radius: valueAt(c.radius, t, v.radius), turn: valueAt(c.turn, t, v.turn), tilt: valueAt(c.tilt, t, v.tilt), fov: v.fov };
+  const c = s.doc.camera ?? {}, v = s.still, view: View = { target: [...valueAt(c.target, t, v.target)] as Vec3, radius: valueAt(c.radius, t, v.radius), turn: valueAt(c.turn, t, v.turn), tilt: valueAt(c.tilt, t, v.tilt), fov: v.fov, ...(c.blur !== undefined ? { blur: valueAt(c.blur, t, 0) } : {}) };
   if (c.follow) { const a = s.placed.find((b) => b.id === c.follow); if (a) { const p = spot(s, a, t); view.target = [p[0], p[1] + (c.target ? view.target[1] : 0.8), p[2]]; } }
   return { items, lamps, view, mood: s.mood };
 }

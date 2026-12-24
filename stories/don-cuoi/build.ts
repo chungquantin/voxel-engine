@@ -2,6 +2,7 @@
 import { writeFileSync } from 'node:fs';
 import type { Actor } from '../../src/index.ts';
 import { CLIMB } from '../../library/modern/things.ts';
+import { film } from './shots.ts';
 import { BACK, GROUND, LEVEL, STAIR_X, building, neighbors, onLanding, scene } from './set.ts';
 
 const nam = (more: Partial<Actor>): Actor => ({ id: 'nam', model: 'nam', ...more }), parked: Actor = { id: 'bike', model: 'motorbike', at: [-5, GROUND, -0.1], turn: 90, team: '#2f7f86' };
@@ -16,3 +17,4 @@ const scenes = {
   'climb-test': scene('climb-test', 'Checks the stairs: from floor two to three, then out of breath.', [...building(), ...neighbors(), nam(climb(2, 0, 5))], { length: 6.5, fps: 24, size: [540, 960], camera: { target: { keys: [[0, [-0.8, GROUND + LEVEL + 1.4, BACK]], [5, [-0.8, GROUND + 2 * LEVEL + 1.4, BACK]]] }, radius: 3.9, turn: -10, tilt: 5, fov: 22 } }),
 };
 for (const [n, s] of Object.entries(scenes)) writeFileSync(`${import.meta.dirname}/${n}.json`, `${JSON.stringify(s, null, 1)}\n`);
+writeFileSync(`${import.meta.dirname}/film.json`, `${JSON.stringify(film)}\n`);
