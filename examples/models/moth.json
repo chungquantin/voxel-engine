@@ -1,0 +1,164 @@
+{
+ "voxel": 1,
+ "kind": "model",
+ "name": "moth",
+ "rig": "float",
+ "note": "Night moth with lit wing spots. Give it clip walk to fly.",
+ "paints": {
+  "fluff": {
+   "ramp": [
+    "#8f84c9",
+    "#a99fdc",
+    "#c5bcee"
+   ]
+  },
+  "wing": {
+   "ramp": [
+    "#5a4f9c",
+    "#6d61b3",
+    "#8478c8"
+   ],
+   "style": "rough",
+   "grain": 2
+  },
+  "spot": {
+   "ramp": [
+    "#9ff2e0"
+   ],
+   "glow": true
+  },
+  "eye": "#1f1a2e"
+ },
+ "rules": {
+  "floats": true
+ },
+ "parts": [
+  {
+   "name": "body",
+   "pivot": [
+    0,
+    4,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "box",
+     "at": [
+      -2,
+      -2,
+      -4
+     ],
+     "size": [
+      4,
+      4,
+      8
+     ],
+     "paint": "fluff",
+     "round": true
+    },
+    {
+     "shape": "box",
+     "at": [
+      -2,
+      0,
+      3
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "paint": "eye",
+     "mirror": true
+    },
+    {
+     "shape": "line",
+     "from": [
+      -1,
+      2,
+      3
+     ],
+     "to": [
+      -3,
+      4,
+      3
+     ],
+     "paint": "wing",
+     "mirror": true
+    }
+   ]
+  },
+  {
+   "name": "wingL",
+   "pivot": [
+    2,
+    5,
+    0
+   ],
+   "parent": "body",
+   "shapes": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0,
+      -2
+     ],
+     "size": [
+      7,
+      1,
+      6
+     ],
+     "paint": "wing"
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "size": [
+      5,
+      1,
+      3
+     ],
+     "paint": "wing"
+    },
+    {
+     "shape": "box",
+     "at": [
+      7,
+      0,
+      -1
+     ],
+     "size": [
+      1,
+      1,
+      4
+     ],
+     "paint": "wing"
+    },
+    {
+     "shape": "box",
+     "at": [
+      4,
+      0,
+      0
+     ],
+     "size": [
+      2,
+      1,
+      2
+     ],
+     "paint": "spot",
+     "mode": "tint"
+    }
+   ]
+  },
+  {
+   "name": "wingR",
+   "mirrorOf": "wingL"
+  }
+ ]
+}

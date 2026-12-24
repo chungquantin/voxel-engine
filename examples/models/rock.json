@@ -1,0 +1,83 @@
+{
+ "voxel": 1,
+ "kind": "model",
+ "name": "rock",
+ "paints": {
+  "stone": {
+   "ramp": [
+    "#5b5a6b",
+    "#6f6e7f",
+    "#858493",
+    "#9c9aa6"
+   ],
+   "style": "rough",
+   "grain": 2
+  },
+  "moss": {
+   "ramp": [
+    "#4f7f55",
+    "#659a62"
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "rock",
+   "shapes": [
+    {
+     "shape": "ball",
+     "at": [
+      0,
+      2,
+      0
+     ],
+     "r": [
+      7,
+      5,
+      5
+     ],
+     "paint": "stone"
+    },
+    {
+     "shape": "ball",
+     "at": [
+      4,
+      1,
+      3
+     ],
+     "r": [
+      4,
+      3,
+      4
+     ],
+     "paint": "stone"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -20,
+      -20,
+      -20
+     ],
+     "size": [
+      40,
+      20,
+      40
+     ],
+     "mode": "cut"
+    },
+    {
+     "shape": "disc",
+     "at": [
+      -1,
+      6,
+      0
+     ],
+     "r": 3.4,
+     "paint": "moss",
+     "mode": "tint"
+    }
+   ]
+  }
+ ]
+}

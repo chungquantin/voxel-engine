@@ -1,0 +1,341 @@
+{
+ "voxel": 1,
+ "kind": "model",
+ "name": "fox",
+ "rig": "quad",
+ "note": "Follows whoever carries a light.",
+ "paints": {
+  "fur": {
+   "ramp": [
+    "#c4622d",
+    "#db7a3a",
+    "#db7a3a",
+    "#ec9450"
+   ]
+  },
+  "cream": {
+   "ramp": [
+    "#ecd6b8",
+    "#f7e8d0"
+   ]
+  },
+  "sock": {
+   "ramp": [
+    "#3b2a2c",
+    "#4d3739"
+   ]
+  },
+  "eye": "#1f1a24"
+ },
+ "parts": [
+  {
+   "name": "body",
+   "pivot": [
+    0,
+    5,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "box",
+     "at": [
+      -3,
+      0,
+      -5
+     ],
+     "size": [
+      6,
+      5,
+      10
+     ],
+     "paint": "fur",
+     "round": true
+    },
+    {
+     "shape": "box",
+     "at": [
+      -2,
+      0,
+      -4
+     ],
+     "size": [
+      4,
+      1,
+      8
+     ],
+     "paint": "cream",
+     "mode": "tint"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -2,
+      0,
+      4
+     ],
+     "size": [
+      4,
+      3,
+      1
+     ],
+     "paint": "cream"
+    }
+   ]
+  },
+  {
+   "name": "head",
+   "pivot": [
+    0,
+    9,
+    5
+   ],
+   "parent": "body",
+   "shapes": [
+    {
+     "shape": "box",
+     "at": [
+      -4,
+      -1,
+      -1
+     ],
+     "size": [
+      8,
+      6,
+      6
+     ],
+     "paint": "fur",
+     "round": true
+    },
+    {
+     "shape": "box",
+     "at": [
+      -1,
+      -1,
+      5
+     ],
+     "size": [
+      2,
+      2,
+      3
+     ],
+     "paint": "cream"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -1,
+      1,
+      7
+     ],
+     "size": [
+      2,
+      1,
+      1
+     ],
+     "paint": "eye"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -4,
+      -1,
+      3
+     ],
+     "size": [
+      3,
+      2,
+      2
+     ],
+     "paint": "cream",
+     "mode": "tint",
+     "mirror": true
+    },
+    {
+     "shape": "box",
+     "at": [
+      -3,
+      2,
+      4
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "paint": "eye",
+     "mirror": true
+    },
+    {
+     "shape": "box",
+     "at": [
+      -4,
+      5,
+      0
+     ],
+     "size": [
+      2,
+      2,
+      2
+     ],
+     "paint": "fur",
+     "mirror": true
+    },
+    {
+     "shape": "box",
+     "at": [
+      -4,
+      7,
+      0
+     ],
+     "size": [
+      1,
+      1,
+      1
+     ],
+     "paint": "sock",
+     "mirror": true
+    }
+   ]
+  },
+  {
+   "name": "tail",
+   "pivot": [
+    0,
+    8,
+    -5
+   ],
+   "parent": "body",
+   "shapes": [
+    {
+     "shape": "box",
+     "at": [
+      -1,
+      -1,
+      -2
+     ],
+     "size": [
+      2,
+      2,
+      3
+     ],
+     "paint": "fur"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -2,
+      -1,
+      -8
+     ],
+     "size": [
+      4,
+      4,
+      6
+     ],
+     "paint": "fur",
+     "round": true
+    },
+    {
+     "shape": "box",
+     "at": [
+      -1,
+      0,
+      -11
+     ],
+     "size": [
+      2,
+      3,
+      3
+     ],
+     "paint": "cream"
+    }
+   ]
+  },
+  {
+   "name": "legFL",
+   "pivot": [
+    2,
+    5,
+    3
+   ],
+   "shapes": [
+    {
+     "shape": "box",
+     "at": [
+      -1,
+      -5,
+      -1
+     ],
+     "size": [
+      2,
+      5,
+      2
+     ],
+     "paint": "fur"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -1,
+      -5,
+      -1
+     ],
+     "size": [
+      2,
+      3,
+      2
+     ],
+     "paint": "sock",
+     "mode": "tint"
+    }
+   ]
+  },
+  {
+   "name": "legFR",
+   "mirrorOf": "legFL"
+  },
+  {
+   "name": "legBL",
+   "pivot": [
+    2,
+    5,
+    -3
+   ],
+   "shapes": [
+    {
+     "shape": "box",
+     "at": [
+      -1,
+      -5,
+      -1
+     ],
+     "size": [
+      2,
+      5,
+      2
+     ],
+     "paint": "fur"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -1,
+      -5,
+      -1
+     ],
+     "size": [
+      2,
+      3,
+      2
+     ],
+     "paint": "sock",
+     "mode": "tint"
+    }
+   ]
+  },
+  {
+   "name": "legBR",
+   "mirrorOf": "legBL"
+  }
+ ]
+}

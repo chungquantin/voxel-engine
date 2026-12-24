@@ -1,0 +1,57 @@
+{
+ "voxel": 1,
+ "kind": "model",
+ "name": "island",
+ "unit": 0.125,
+ "note": "Ground for the keeper. Stand things on it with \"on\".",
+ "paints": {
+  "soil": {
+   "ramp": [
+    "#5b4038",
+    "#6d4c40",
+    "#80594a"
+   ],
+   "style": "rough",
+   "grain": 3
+  },
+  "grass": {
+   "ramp": [
+    "#4f8a5b",
+    "#5c9a62",
+    "#6aa868",
+    "#7bb571"
+   ],
+   "style": "rough",
+   "grain": 4
+  }
+ },
+ "parts": [
+  {
+   "name": "land",
+   "shapes": [
+    {
+     "shape": "terrain",
+     "at": [
+      -52,
+      -14,
+      -52
+     ],
+     "size": [
+      104,
+      104
+     ],
+     "base": 14,
+     "hills": 5,
+     "wave": 30,
+     "seed": 4,
+     "paint": "soil",
+     "top": "grass",
+     "island": true
+    }
+   ]
+  }
+ ],
+ "rules": {
+  "floats": true
+ }
+}

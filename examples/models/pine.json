@@ -1,0 +1,201 @@
+{
+ "voxel": 1,
+ "kind": "model",
+ "name": "pine",
+ "note": "Three skirts of needles, darker underneath.",
+ "paints": {
+  "bark": {
+   "ramp": [
+    "#3d2a24",
+    "#4f362c",
+    "#634537"
+   ],
+   "style": "stave"
+  },
+  "needle": {
+   "ramp": [
+    "#1f4a46",
+    "#2a5f52",
+    "#37755c",
+    "#4a8d66"
+   ],
+   "style": "rough",
+   "grain": 2
+  },
+  "tip": {
+   "ramp": [
+    "#4a8d66",
+    "#63a874",
+    "#82c286"
+   ],
+   "style": "rough",
+   "grain": 2
+  }
+ },
+ "parts": [
+  {
+   "name": "trunk",
+   "shapes": [
+    {
+     "shape": "box",
+     "at": [
+      -2,
+      0,
+      -2
+     ],
+     "size": [
+      4,
+      8,
+      4
+     ],
+     "paint": "bark",
+     "round": true
+    },
+    {
+     "shape": "box",
+     "at": [
+      -1,
+      8,
+      -1
+     ],
+     "size": [
+      2,
+      6,
+      2
+     ],
+     "paint": "bark"
+    }
+   ]
+  },
+  {
+   "name": "crown",
+   "pivot": [
+    0,
+    7,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "disc",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 10,
+     "r2": 3.5,
+     "h": 8,
+     "paint": "needle"
+    },
+    {
+     "shape": "disc",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 10,
+     "hole": 8.4,
+     "paint": "tip",
+     "mode": "tint"
+    },
+    {
+     "shape": "disc",
+     "at": [
+      0,
+      7,
+      0
+     ],
+     "r": 8,
+     "r2": 2.8,
+     "h": 8,
+     "paint": "needle"
+    },
+    {
+     "shape": "disc",
+     "at": [
+      0,
+      7,
+      0
+     ],
+     "r": 8,
+     "hole": 6.4,
+     "paint": "tip",
+     "mode": "tint"
+    },
+    {
+     "shape": "disc",
+     "at": [
+      0,
+      14,
+      0
+     ],
+     "r": 6,
+     "r2": 2.0999999999999996,
+     "h": 8,
+     "paint": "needle"
+    },
+    {
+     "shape": "disc",
+     "at": [
+      0,
+      14,
+      0
+     ],
+     "r": 6,
+     "hole": 4.4,
+     "paint": "tip",
+     "mode": "tint"
+    },
+    {
+     "shape": "disc",
+     "at": [
+      0,
+      22,
+      0
+     ],
+     "r": 2.5,
+     "r2": 1,
+     "h": 4,
+     "paint": "tip"
+    }
+   ]
+  }
+ ],
+ "clips": {
+  "idle": {
+   "length": 4,
+   "loop": true,
+   "tracks": {
+    "crown": {
+     "rot": [
+      [
+       0,
+       [
+        0,
+        0,
+        -1.2
+       ]
+      ],
+      [
+       2,
+       [
+        0,
+        0,
+        1.2
+       ]
+      ],
+      [
+       4,
+       [
+        0,
+        0,
+        -1.2
+       ]
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

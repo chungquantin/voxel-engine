@@ -1,0 +1,32 @@
+{
+  "name": "voxel-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An agent-first voxel engine: one document format for assets, pictures, clips and games",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "bin": { "voxel": "dist/cli.js" },
+  "files": ["dist", "docs"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./node": { "types": "./dist/node.d.ts", "default": "./dist/node.js" },
+    "./three": { "types": "./dist/three.d.ts", "default": "./dist/three.js" }
+  },
+  "scripts": {
+    "voxel": "node src/cli.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "vite web"
+  },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.32.3" },
+  "peerDependencies": { "three": ">=0.170" },
+  "peerDependenciesMeta": { "three": { "optional": true } },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@types/three": "^0.188.0",
+    "three": "^0.188.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}

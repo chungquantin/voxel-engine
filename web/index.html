@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>voxel-engine</title>
+<style>
+html,body{margin:0;height:100%;background:#1a1d30;color:#eceaf4;font:15px/1.45 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}canvas{display:block}
+#bar{position:fixed;left:16px;top:16px;display:flex;gap:8px;flex-wrap:wrap}
+select,button{font:inherit;color:inherit;background:#2b3050;border:1px solid #474f7c;border-radius:8px;padding:8px 12px;min-height:40px}
+select:focus-visible,button:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+#say{position:fixed;left:16px;bottom:16px;max-width:52ch;margin:0;text-shadow:0 1px 3px #000}
+</style></head>
+<body><div id="stage"></div><div id="bar"><select id="what" aria-label="What to show"></select><select id="clip" aria-label="Clip"></select><button id="again">New game</button></div><p id="say" role="status"></p><script type="module" src="./main.ts"></script></body></html>

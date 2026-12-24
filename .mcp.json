@@ -1,0 +1,1 @@
+{ "mcpServers": { "voxel": { "command": "node", "args": ["src/cli.ts", "mcp", "--code"] } } }

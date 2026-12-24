@@ -1,0 +1,28 @@
+{
+  "voxel": 1, "kind": "model", "name": "lamppost",
+  "note": "Part `flame` is its own part, so a scene or game can show the unlit model instead.",
+  "paints": {
+    "stone": { "ramp": ["#565563", "#686775", "#7b7a87", "#8f8d99"], "style": "rough", "grain": 2 },
+    "wood": { "ramp": ["#4a2f22", "#5e3d2a", "#734c33"], "style": "stave" },
+    "iron": { "ramp": ["#2f313e", "#3b3d4c", "#4d5062"] },
+    "flame": { "ramp": ["#ffa53a", "#ffcf73", "#fff0c0"], "glow": true }
+  },
+  "parts": [
+    { "name": "post", "shapes": [
+      { "shape": "box", "at": [-4, 0, -4], "size": [8, 2, 8], "paint": "stone", "round": true },
+      { "shape": "box", "at": [-3, 2, -3], "size": [6, 2, 6], "paint": "stone", "round": true },
+      { "shape": "box", "at": [-1, 4, -1], "size": [2, 22, 2], "paint": "wood" },
+      { "shape": "box", "at": [-3, 26, -3], "size": [6, 1, 6], "paint": "iron" },
+      { "shape": "box", "at": [-3, 27, -3], "size": [1, 6, 1], "paint": "iron", "mirror": true },
+      { "shape": "box", "at": [-3, 27, 2], "size": [1, 6, 1], "paint": "iron", "mirror": true },
+      { "shape": "box", "at": [-4, 33, -4], "size": [8, 1, 8], "paint": "iron" },
+      { "shape": "box", "at": [-3, 34, -3], "size": [6, 1, 6], "paint": "iron", "round": true },
+      { "shape": "box", "at": [-1, 35, -1], "size": [2, 2, 2], "paint": "iron" }
+    ] },
+    { "name": "flame", "pivot": [0, 27, 0], "shapes": [
+      { "shape": "box", "at": [-2, 0, -2], "size": [4, 2, 4], "paint": "flame", "round": true },
+      { "shape": "box", "at": [-1, 2, -1], "size": [2, 2, 2], "paint": "flame" }
+    ] }
+  ],
+  "clips": { "idle": { "length": 1, "loop": true, "tracks": { "flame": { "scale": [[0, [1, 1, 1]], [0.2, [0.92, 1.1, 0.92]], [0.45, [1.04, 0.94, 1.04]], [0.7, [0.95, 1.12, 0.95]], [1, [1, 1, 1]]] } } } }
+}
