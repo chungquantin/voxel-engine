@@ -4,3 +4,4 @@ node_modules/
 .DS_Store
 # Draft voices and recordings stay on the machine that made them.
 /stories/*/voice/
+/voices/

@@ -1,5 +1,7 @@
 import type { Told } from '../../src/node.ts';
 
+/** Whose reading the film uses: 'clone' is voice/clone, made by tools/voice/clone.py; 'takes' is what was recorded in voice/. */
+export const reader: 'clone' | 'takes' = 'clone';
 /** What is said, one line to a shot. `SpaceX{xờ pây ích}` shows the first and says the second. Facts and where they come from: SOURCES.md. */
 export const lines: Told[] = [
   { name: 'chup', text: 'Hai cánh tay thép này vừa chụp một con tàu rơi về từ quỹ đạo.' },

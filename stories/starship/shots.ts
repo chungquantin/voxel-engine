@@ -4,12 +4,12 @@ import type { Vec3 } from '../../src/core/math.ts';
 import { groups, heard, type Caption, type FilmDoc, type ShotDoc } from '../../src/node.ts';
 import { library } from '../../library/modern/build.ts';
 import { space } from '../../library/space/models.ts';
-import { lines } from './script.ts';
+import { lines, reader } from './script.ts';
 import { score } from './sound.ts';
 
 /** How a rocket is caught, and how it came to be built. The length of each shot follows the voice, so new recordings recut the film. */
 type P = Vec3; type Mood = Exclude<SceneDoc['mood'], string | undefined>; type Cam = NonNullable<SceneDoc['camera']>;
-const all = new Map([...library, ...space].map((m) => [m.name, m])), VOICE = `${import.meta.dirname}/voice`, said = heard(lines, VOICE, `${VOICE}/draft`), LEAD = 0.15;
+const all = new Map([...library, ...space].map((m) => [m.name, m])), VOICE = `${import.meta.dirname}/voice`, said = heard(lines, reader === 'clone' ? `${VOICE}/clone` : VOICE, `${VOICE}/draft`), LEAD = 0.15;
 /** Quiet left after a line, where the picture needs it. */
 const REST: Record<string, number> = { chup: 0.7, 'tron-ven': 0.35, phong: 1.1, 'tang-duoi': 0.7, 'dua-tay': 2.2, 'dong-co': 0.4, ket: 1.6, 'bay-thu': 0.4 };
 const len: Record<string, number> = Object.fromEntries(said.map((s) => [s.name, Math.ceil((s.seconds + LEAD + (REST[s.name] ?? 0.22)) * 24) / 24]));
