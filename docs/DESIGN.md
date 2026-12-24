@@ -74,7 +74,7 @@ improvements reach every output. Frames can be made in any order, which is why f
 
 1. **Move one game over.** Convert its library with `fromParts`, write its creatures as prefabs, then draw through `SceneView`. That will show what the engine is missing better than any plan.
 2. **Particles and weather** as functions of time and seed, so they stay repeatable.
-3. **Sound**: cues on clips and scenes, mixed into `.mp4`. Both games already make music in code.
+3. **Sound in games**: films have it (`src/sound`); the browser player does not yet.
 4. **Words off the Mac**: film captions are drawn with the Mac's fonts; other systems need their own way.
 5. **Chunks and simpler distant models**, for large worlds.
 6. **A picture test**: compare against a stored image and say which actor changed.

@@ -1,5 +1,6 @@
 import { Rng, type Actor, type FilmDoc, type SceneDoc, type ShotDoc } from '../../src/index.ts';
 import { CLIMB } from '../../library/modern/things.ts';
+import { sound } from './sound.ts';
 import { BACK, GROUND, LEVEL, STAIR_X, building, inRoom, neighbors, onLanding, scene } from './set.ts';
 
 /** The shots of "Đơn cuối", in order. Nam tells his mother a small lie at the start; by the end it is true. */
@@ -52,7 +53,7 @@ add('an-com', 'He eats, and cries a little.', 6, INSIDE, [...block(0), one('nam'
 add('me-cuoi', 'She reads it, and smiles.', 4, HOME, cottage({ keys: [[0, 'sit-phone'], [1.5, 'sit-smile']] }, 30), { target: [-0.75, 1.45, 0.12], radius: drift(0.95, 0.78, 4), turn: drift(18, 10, 4), tilt: 4, fov: 28, blur: 0.7 }, ROOMED(lampRoom));
 add('ket', 'Pull back. Every window is lit.', 6, { ...INSIDE, wet: 0.7 }, [...block(0), one('nam', 'nam-home', inRoom(5, -14, 0, 7), { turn: 60, clip: 'eat' }), one('box', 'rice-box', inRoom(5, 0, 12, 7), { scale: 0.8, turn: -20 }), bike([-5, GROUND, -0.1])], { target: { keys: [[0, [1.5, 16, BACK]], [4.6, [-0.2, 11.3, BACK]]] }, radius: { keys: [[0, 2.2], [4.6, 6.7]] }, turn: drift(8, 0, 4.6), tilt: 3, fov: 20 }, HOUSE, { fadeOut: 1 });
 
-export const film: FilmDoc = { voxel: 1, kind: 'film', name: 'don-cuoi', note: 'Đơn cuối, tập 1. Written by shots.ts; run node stories/don-cuoi/build.ts after a change.', size: [1080, 1920], fps: 24, shots, captions: [
+export const film: FilmDoc = { voxel: 1, kind: 'film', name: 'don-cuoi', note: 'Đơn cuối, tập 1. Written by shots.ts; run node stories/don-cuoi/build.ts after a change.', size: [1080, 1920], fps: 24, shots, sound, captions: [
   { shot: 'tin-nhan', from: 0.9, to: 5, text: 'Con ăn cơm chưa?', style: 'left', at: 0.17 }, { shot: 'tin-nhan', from: 2.7, to: 5, text: 'Con ăn rồi mẹ.', style: 'right', at: 0.24 },
   { shot: 'pho-mua', from: 0.4, to: 3.9, text: 'Từ sáng tới giờ,\nNam chưa ăn gì.' },
   { shot: 'quan-com', from: 0.4, to: 4.1, text: 'Cả ngày Nam mang cơm\ncho người khác.' },

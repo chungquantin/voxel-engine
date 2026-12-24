@@ -75,6 +75,16 @@ A film is shots cut together, with words on top:
 - `scene` is a path or a whole scene. `from` starts part way in. Shots have their own place, light and camera.
 - Caption `style`: `line` (default), `left` and `right` (message bubbles), `title`. `at` is the height of its middle, 0 top to 1 bottom. Any language works; drawing words needs a Mac.
 - Look first: `film home.json --sheet all.png` puts the middle of every shot in one picture; `--at 0.1` and `--at 0.9` show how each starts and ends. `--shots rain,door` picks some. Then `film home.json --out home.mp4`.
+- **Sound** goes in the film's `sound`, and is made by the engine, so nothing needs a license. `sounds` lists what there is.
+
+```json
+{ "loudness": -16,
+  "cues": [{ "shot": "rain", "to": 7, "sound": "rain", "volume": 0.5 }, { "shot": "rain", "from": 0.5, "sound": "message" }],
+  "music": [{ "shot": "rain", "from": 2, "bpm": 75, "tracks": [{ "voice": "piano", "notes": [[0, "B2", 2, 0.4], [0.5, "F#3", 2], [2, "F#5", 2, 0.6]] }] }] }
+```
+
+  A cue plays once at `from`, or, for a bed such as rain, until `to`, which may run on into later shots. A note is `[beat, note, beats, loudness 0 to 1]`. `stop` fades a tune away early; silence is worth using.
+- Changed only the sound? `film home.json --over home.mp4 --out new.mp4` keeps the pictures and takes seconds. `--out home.wav` writes the sound alone. The result says how loud each shot is, which is how to balance it without ears.
 - `stories/don-cuoi/shots.ts` is a full example: 19 shots, 11 of them inside one building.
 - `rooms: [[x0, y0, z0, x1, y1, z1], ...]` in blocks: a lamp inside such a box lights only what is inside it. Without it, light passes through walls and floors. Pictures and clips only, not the browser.
 - Moods: `studio day dawn dusk night`, or `{ "base": "dusk", "lamps": 2 }`.
