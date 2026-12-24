@@ -13,6 +13,7 @@ export { cuts, reel, validateFilm, type Caption, type FilmDoc, type ShotDoc } fr
 export { mix, loudness, wav, type Cue, type Line, type SoundDoc, type Tune } from './sound/mix.ts';
 export { groups, heard, readWav, speak, timing, type Spoken, type Told, type Word } from './sound/voice.ts';
 export { SOUNDS, VOICES } from './sound/make.ts';
+export { booth } from './sound/booth.ts';
 export { mux } from './out/mux.ts';
 export { mp4 } from './out/mp4.ts';
 export { toGlb } from './out/glb.ts';

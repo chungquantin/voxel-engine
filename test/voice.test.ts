@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { buildScene, checkModel, frameAt, type SceneDoc } from '../src/index.ts';
 import { groups, loudness, mix, readWav, timing, validateFilm, wav, type FilmDoc } from '../src/node.ts';
+import { Rng } from '../src/core/rng.ts';
+import { booth, takeIssue, trim } from '../src/sound/booth.ts';
 import { space } from '../library/space/models.ts';
 
 const RATE = 48000;
@@ -25,4 +27,18 @@ test('the music steps back under a voice', () => {
 test('a missing recording is named', () => assert.throws(() => readWav('/nowhere/line.wav'), /no recording at \/nowhere\/line\.wav/));
 for (const m of space) test(`space model ${m.name} is sound and its file matches`, () => { assert.deepEqual(checkModel(m).issues.filter((i) => i.level === 'error'), []); assert.deepEqual(JSON.parse(readFileSync(`library/space/models/${m.name}.json`, 'utf8')), JSON.parse(JSON.stringify(m))); });
 test('every shot of the Starship film builds', () => { const d = JSON.parse(readFileSync('stories/starship/film.json', 'utf8')) as FilmDoc; assert.deepEqual(validateFilm(d), []); for (const s of d.shots) assert.ok(frameAt(buildScene(s.scene as SceneDoc), (s.length ?? 1) / 2).items.length); });
-test('the Starship film matches its recipe', { skip: !existsSync('stories/starship/voice/chup.wav') && 'no recordings here' }, async () => { const { film } = await import('../stories/starship/shots.ts'); assert.deepEqual(JSON.parse(readFileSync('stories/starship/film.json', 'utf8')), JSON.parse(JSON.stringify(film))); });
+test('the Starship film matches its recipe', { skip: !existsSync('stories/starship/voice/draft/chup.wav') && 'no recordings here' }, async () => { const { film } = await import('../stories/starship/shots.ts'); assert.deepEqual(JSON.parse(readFileSync('stories/starship/film.json', 'utf8')), JSON.parse(JSON.stringify(film))); });
+test('a take is trimmed to the speech in it, in a room that is never quite silent', () => {
+  const r = new Rng('room'), raw = talk([[1, 2]], 3.5).map((v) => v + (r.range(-1, 1)) * 0.003), out = trim({ rate: RATE, data: raw }); assert.ok(out.length / RATE > 0.95 && out.length / RATE < 1.3, `${out.length / RATE}`);
+  assert.equal(takeIssue({ rate: RATE, data: raw }), null); assert.equal(takeIssue({ rate: RATE, data: new Float32Array(RATE) }), 'quiet'); assert.equal(takeIssue({ rate: RATE, data: new Float32Array(100) }), 'short'); assert.equal(takeIssue({ rate: RATE, data: new Float32Array(RATE).fill(1) }), 'loud');
+});
+test('the recording page saves a take under its line, keeps a good one when a bad one comes, and answers this computer only', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'booth-')), port = 5198, s = booth([{ name: 'a', text: 'Tàu SpaceX{xờ pây ích}.' }], dir, port), at = `http://localhost:${port}`; await new Promise((ok) => s.once('listening', ok));
+  try {
+    const post = (name: string, data: Float32Array, more = {}) => fetch(`${at}/take/${name}`, { method: 'POST', headers: { 'x-rate': '44100', ...more }, body: data.buffer as ArrayBuffer });
+    assert.deepEqual(await (await fetch(`${at}/lines`)).json(), [{ name: 'a', text: 'Tàu SpaceX.', done: false }]);
+    const tone = Float32Array.from({ length: 88200 }, (_, i) => (i > 22050 && i < 66150 ? 0.4 * Math.sin(i / 20) : 0)); const saved = await (await post('a', tone)).json() as { seconds: number }; assert.ok(Math.abs(saved.seconds - 1.1) < 0.12, `${saved.seconds}`); assert.ok(Math.abs(readWav(join(dir, 'a.wav')).data.length / RATE - saved.seconds) < 0.001);
+    const before = readFileSync(join(dir, 'a.wav')); assert.equal((await (await post('a', new Float32Array(88200))).json() as { issue: string }).issue, 'quiet'); assert.deepEqual(readFileSync(join(dir, 'a.wav')), before);
+    assert.equal((await post('../x', tone)).status, 404); assert.equal((await post('a', tone, { origin: 'http://evil.example' })).status, 403);
+  } finally { s.close(); s.closeAllConnections(); }
+});

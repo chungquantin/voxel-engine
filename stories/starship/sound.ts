@@ -14,14 +14,14 @@ function pulse(shot: string, seconds: number, power: number, from = 0): Tune {
 const slow = (shot: string, from: number, notes: Note[], strings: Note[] = []): Tune => ({ shot, from, bpm: 66, volume: 0.8, tracks: [{ voice: 'piano', notes }, ...(strings.length ? [{ voice: 'strings', volume: 0.7, notes: strings }] : [])] });
 
 /** `length` gives each shot's seconds, `at` the moment inside it that the picture and the sound share. */
-export function score(length: Record<string, number>, at: Record<string, number>): SoundDoc {
+export function score(length: Record<string, number>, at: Record<string, number>, file: Record<string, string>): SoundDoc {
   const sum = (...n: string[]) => n.reduce((s, k) => s + length[k], 0);
-  return { under: 0.4, voice: Object.keys(length).map((shot) => ({ shot, from: 0.15, file: `voice/${shot}.wav` })), cues: [
+  return { under: 0.4, voice: Object.keys(length).map((shot) => ({ shot, from: 0.15, file: file[shot] })), cues: [
     bed('chup', 'wind', 0, at.chup, 0.7, 0.2), bed('chup', 'rocket', 0, at.chup, 0.85, 0.3), ...hit('chup', 'clank', [at.chup], 1), bed('tron-ven', 'wind', 0, length['tron-ven'], 0.3, 0.6),
     bed('vut-xe', 'bike', 0, at.bike, 0.3), ...hit('vut-xe', 'whoosh', [at.bike], 0.5), ...hit('vut-xe', 'splash', [at.bike + 0.72], 1), ...hit('cao', 'whoosh', [0], 0.4),
     ...hit('dong-co', 'boom', [0.7, 1.3, 1.9], 0.35), bed('dong-co', 'rocket', 0.7, length['dong-co'] + 0.2, 0.7, 0.3), bed('raptor', 'rocket', 0, length.raptor, 0.28, 0.4),
     ...hit('thep', 'coin', Array.from({ length: 6 }, (_, i) => at.carbon + 0.25 + i * 0.18), 0.5), ...hit('thep', 'coin', [at.steel], 0.9), ...hit('chan', 'whoosh', [at.legs], 0.6), ...hit('chan', 'clank', [at.legs + 0.75], 0.35), ...hit('hoi', 'tap', [at.idea], 0.8), ...hit('hoi', 'message', [at.idea], 0.4),
-    ...hit('bay-thu', 'boom', [0.75, 1.0, 1.9, 2.1, 2.3], 0.75), bed('tien', 'city', 0, length.tien, 0.3), ...hit('tien', 'step', Array.from({ length: 15 }, (_, i) => 0.15 + i * 0.1), 0.35), bed('tai-nan', 'wind', 0, length['tai-nan'], 0.16, 0.8),
+    ...hit('bay-thu', 'boom', [at.bang, at.bang + 0.22, at.again, at.again + 0.2, at.again + 0.4], 0.75), bed('tien', 'city', 0, length.tien, 0.3), ...hit('tien', 'step', Array.from({ length: 15 }, (_, i) => 0.15 + i * 0.1), 0.35), bed('tai-nan', 'wind', 0, length['tai-nan'], 0.16, 0.8),
     ...hit('phong', 'boom', [0.1], 0.6), bed('phong', 'rocket', 0, length.phong + 0.5, 1.15, 0.3), bed('tang-duoi', 'wind', 0, at.booster, 0.4), bed('tang-duoi', 'rocket', 1.6, at.booster, 0.7, 0.5), ...hit('tang-duoi', 'clank', [at.booster], 1),
     ...hit('ve-tinh', 'whoosh', [0.5, 1.1, 1.7, 2.3], 0.25), bed('lua', 'wind', 0, length.lua, 0.8), bed('lua', 'rocket', 0, length.lua, 0.4), bed('dua-tay', 'wind', 0, at.ship, 0.3), bed('dua-tay', 'rocket', 0, at.ship, 0.6, 0.5), ...hit('dua-tay', 'clank', [at.ship], 1.15), bed('ket', 'city', 0, length.ket, 0.4, 1),
   ], music: [

@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -26,7 +26,8 @@ export const said = (text: string) => parts(text).map((w) => w.say).join(' ');
 /** When each word is heard. Pauses in the recording are matched to the commas and full stops; between them words share the time by syllables. */
 export function timing(text: string, s: { rate: number; data: Float32Array }): Word[] {
   const list = parts(text), hop = Math.round(s.rate * 0.01), loud: number[] = []; for (let i = 0; i + hop <= s.data.length; i += hop) { let e = 0; for (let j = i; j < i + hop; j++) e += s.data[j] ** 2; loud.push(Math.sqrt(e / hop)); }
-  const floor = Math.max(...loud) * 0.03, on = loud.map((v) => v > floor), a = Math.max(0, on.indexOf(true)), z = on.lastIndexOf(true) + 1, gaps: [number, number][] = []; for (let i = a; i < z; i++) if (!on[i]) { let j = i; while (!on[j]) j++; if (j - i >= 7) gaps.push([i, j]); i = j; }
+  // A real room is never silent: pauses are what stays near its quietest tenth.
+  const top = Math.max(...loud), room = [...loud].sort((p, q) => p - q)[Math.floor(loud.length * 0.1)] ?? 0, floor = Math.max(top * 0.03, Math.min(room * 2.2, top * 0.09)), on = loud.map((v) => v > floor), a = Math.max(0, on.indexOf(true)), z = on.lastIndexOf(true) + 1, gaps: [number, number][] = []; for (let i = a; i < z; i++) if (!on[i]) { let j = i; while (!on[j]) j++; if (j - i >= 7) gaps.push([i, j]); i = j; }
   const syl = (w: string) => Math.max(1, w.split(/[\s-]+/).filter(Boolean).length), stops = list.map((w, i) => i < list.length - 1 && /[,.:;?!…]["”]?$/.test(w.text)), n = stops.filter(Boolean).length, total = list.reduce((k, w) => k + syl(w.say), 0);
   // Take the pauses that lie nearest to where the commas should fall, longer ones first.
   const share: number[] = []; let k = 0; list.forEach((w, i) => { k += syl(w.say); if (stops[i]) share.push(k / total); });
@@ -58,8 +59,8 @@ export function speak(list: Told[], dir: string, o: { language?: string; rate?: 
     const r = spawnSync('xcrun', ['swift', join(tmp, 'a.swift'), join(tmp, 'a.json'), dir, `${o.rate ?? 0.52}`, o.language ?? 'vi'], { encoding: 'utf8' }); if (r.status === 3) throw new Error(`This Mac has no voice for "${o.language ?? 'vi'}". Add one in System Settings, Accessibility, Spoken Content.`); if (r.status) throw new Error(`Could not read the lines aloud: ${r.stderr.slice(-400)}`); return r.stdout.trim().split('\n').at(-1)!;
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 }
-/** Lines and the recordings of them, with the time of every word. */
-export const heard = (list: Told[], dir: string): Spoken[] => list.map((l) => { const file = join(dir, `${l.name}.wav`), w = readWav(file); return { name: l.name, file, seconds: w.data.length / w.rate, words: timing(l.text, w) }; });
+/** Lines and the recordings of them, with the time of every word. A line without a recording takes the one in `draft`. */
+export const heard = (list: Told[], dir: string, draft?: string): Spoken[] => list.map((l) => { const mine = join(dir, `${l.name}.wav`), file = draft && !existsSync(mine) ? join(draft, `${l.name}.wav`) : mine, w = readWav(file); return { name: l.name, file, seconds: w.data.length / w.rate, words: timing(l.text, w) }; });
 /** Words in groups short enough to read at a glance: about `most` letters, broken at pauses, and never one short word left alone. */
 export function groups(words: Word[], most = 20): Word[][] {
   const out: Word[][] = [], size = (g: Word[]) => g.reduce((n, w) => n + w.text.length + 1, -1); let run: Word[] = [];
