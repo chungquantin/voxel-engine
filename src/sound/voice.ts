@@ -20,9 +20,11 @@ export function readWav(path: string): { rate: number; data: Float32Array } {
   } throw new Error(`${path} holds no sound.`);
 }
 
-const parts = (text: string) => [...text.matchAll(/([^\s{]+)(?:\{([^}]*)\}(\S*))?/g)].map(([, show, say, after]) => ({ text: show + (after ?? ''), say: (say ?? show) + (after ?? '') }));
+const parts = (text: string) => [...text.matchAll(/([^\s{]+)(?:\{([^}]*)\}(\S*))?/g)].map(([, show, say, after]) => ({ text: show + (after ?? ''), say: (say ?? show).split('|')[0] + (after ?? ''), learned: (say?.split('|')[1] ?? show) + (after ?? '') }));
 /** What the voice reads. */
 export const said = (text: string) => parts(text).map((w) => w.say).join(' ');
+/** What a learned voice reads: it knows English names, so it gets the shown word unless a second spelling is given, `SpaceX{xờ pây ích|space ích}`. */
+export const learned = (text: string) => parts(text).map((w) => w.learned).join(' ');
 /** When each word is heard. Pauses in the recording are matched to the commas and full stops; between them words share the time by syllables. */
 export function timing(text: string, s: { rate: number; data: Float32Array }): Word[] {
   const list = parts(text), hop = Math.round(s.rate * 0.01), loud: number[] = []; for (let i = 0; i + hop <= s.data.length; i += hop) { let e = 0; for (let j = i; j < i + hop; j++) e += s.data[j] ** 2; loud.push(Math.sqrt(e / hop)); }

@@ -4,5 +4,5 @@
     "strict": true, "noUnusedLocals": true, "erasableSyntaxOnly": true, "verbatimModuleSyntax": true,
     "allowImportingTsExtensions": true, "noEmit": true, "skipLibCheck": true, "resolveJsonModule": true, "types": ["node", "vite/client"]
   },
-  "include": ["src", "test", "examples", "web"]
+  "include": ["src", "test", "examples", "web", "stories", "tools"]
 }

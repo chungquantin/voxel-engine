@@ -98,6 +98,8 @@ A film is shots cut together, with words on top:
 4. Put the recordings in `sound.voice` (`{ shot, from, file }`). Music and effects are turned down under them; `under` says how far.
 5. Captions with style `told` and a `mark` light up the word being said; `groups(words)` splits a line into readable pieces. Style `note` is small print, for a source.
 
+The quick way is `node tools/story.ts new NAME`: it copies a small working story, and the same command drafts, reads in your learned voice, checks, draws, renders and changes the sound. `stories/kit.ts` holds the shared parts.
+
 `stories/starship/` is a full example, with its sources written down. Run `narrate.ts` there once before `build.ts`, and `record.ts` to record; `tools/voice/README.md` reads new lines in the recorded voice; recordings are not in the repository. The rocket and tower are in `library/space/README.md`.
 
 For stories set today there is a ready library of people, rooms and street things: `library/modern/README.md`.

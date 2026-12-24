@@ -11,7 +11,7 @@ export { apng, png } from './draw/png.ts';
 export { gif } from './draw/gif.ts';
 export { cuts, reel, validateFilm, type Caption, type FilmDoc, type ShotDoc } from './film.ts';
 export { mix, loudness, wav, type Cue, type Line, type SoundDoc, type Tune } from './sound/mix.ts';
-export { groups, heard, readWav, speak, timing, type Spoken, type Told, type Word } from './sound/voice.ts';
+export { groups, heard, learned, readWav, speak, timing, type Spoken, type Told, type Word } from './sound/voice.ts';
 export { SOUNDS, VOICES } from './sound/make.ts';
 export { booth } from './sound/booth.ts';
 export { mux } from './out/mux.ts';

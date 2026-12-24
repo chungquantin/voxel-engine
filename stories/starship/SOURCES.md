@@ -4,7 +4,7 @@ Checked on 24 December 2026. Figures about a company that is still flying go out
 
 | Said in the film | Source |
 |---|---|
-| Both stages caught, 22 December; first full recovery of an orbital rocket; 124 m; world's largest rocket; 33 engines; first stage back after about 6.5 minutes; 24 satellites; 22.5 hours; nearly 19,000 tiles, about two lost | [Space.com live coverage](https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt) |
+| Both stages caught, 22 December (22/12); first full recovery of an orbital rocket; 124 m; world's largest rocket; 33 engines; first stage back after about 6.5 minutes; 24 satellites; 22.5 hours; nearly 19,000 tiles, about two lost | [Space.com live coverage](https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt) |
 | Earlier rockets always lost a part; one engine did not relight and another took its place; no upper stage has flown twice | [Hardware Busters](https://hwbusters.com/news/starship-double-catch-brings-home-an-entire-orbital-rocket-but-no-ship-has-flown-twice-yet/) |
 | All propellant passes the turbines; first engine of its kind to fly | [Wikipedia: SpaceX Raptor](https://en.wikipedia.org/wiki/SpaceX_Raptor) |
 | Carbon fiber near $200 a kilogram with waste, steel $3, steel takes more heat: Musk's words, 2019 | [Space.com](https://www.space.com/43101-elon-musk-explains-stainless-steel-starship.html) |

@@ -1,0 +1,7 @@
+{
+  "name": "video-making",
+  "version": "0.1.0",
+  "description": "Make short vertical voxel videos about real events, told in your own voice",
+  "author": { "name": "chungquantin" },
+  "repository": "https://github.com/chungquantin/voxel-engine"
+}

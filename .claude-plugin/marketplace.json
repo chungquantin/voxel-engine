@@ -1,0 +1,6 @@
+{
+  "name": "voxel-engine",
+  "owner": { "name": "chungquantin" },
+  "description": "Skills for making things with voxel-engine",
+  "plugins": [{ "name": "video-making", "source": "./plugins/video-making", "description": "Make short vertical voxel videos about real events, told in your own voice" }]
+}

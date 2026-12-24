@@ -7,6 +7,7 @@ import { buildScene, checkModel, frameAt, type SceneDoc } from '../src/index.ts'
 import { groups, loudness, mix, readWav, timing, validateFilm, wav, type FilmDoc } from '../src/node.ts';
 import { Rng } from '../src/core/rng.ts';
 import { booth, takeIssue, trim } from '../src/sound/booth.ts';
+import { learned, said } from '../src/sound/voice.ts';
 import { space } from '../library/space/models.ts';
 
 const RATE = 48000;
@@ -42,3 +43,4 @@ test('the recording page saves a take under its line, keeps a good one when a ba
     assert.equal((await post('../x', tone)).status, 404); assert.equal((await post('a', tone, { origin: 'http://evil.example' })).status, 403);
   } finally { s.close(); s.closeAllConnections(); }
 });
+test('a word can be spelled one way for the draft and another for a learned voice', () => { assert.equal(said('SpaceX{xờ pây ích|spây ích}, ngày 3{ba}.'), 'xờ pây ích, ngày ba.'); assert.equal(learned('SpaceX{xờ pây ích|spây ích}, ngày 3{ba}.'), 'spây ích, ngày 3.'); });
