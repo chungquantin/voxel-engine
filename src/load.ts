@@ -3,6 +3,8 @@ import { dirname, extname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DocError, type Doc, type ModelDoc, type SceneDoc } from './core/doc.ts';
 import type { Game } from './game.ts';
+import { withChange } from './engine/study.ts';
+import { gameOf } from './engine/world.ts';
 
 const fail = (path: string, code: string, message: string, fix?: string): never => { throw new DocError([{ level: 'error', path, code, message, fix }]); };
 /** Reads a document from .json, or from a .ts/.js file whose default export is a document or a function of a seed. Code only runs when `code` allows it. */
@@ -16,8 +18,13 @@ export async function loadDoc(path: string, o: { seed?: number; code?: boolean }
 }
 /** Puts the documents a scene names by path into the scene itself, so it can be sent anywhere. */
 export async function settle(doc: Doc, from: string, o: { seed?: number; code?: boolean; allow?: (path: string) => string } = {}): Promise<Doc> {
-  if (doc?.kind !== 'scene') return doc; const models: SceneDoc['models'] = {};
+  if (doc?.kind !== 'scene' && doc?.kind !== 'game') return doc; const models: SceneDoc['models'] = {};
   for (const [k, v] of Object.entries(doc.models ?? {})) { if (typeof v !== 'string') { models[k] = v; continue; } const p = resolve(dirname(resolve(from)), v); const m = await loadDoc(o.allow ? o.allow(p) : p, o); if (m.kind !== 'model') fail(`models.${k}`, 'NOT_A_MODEL', `${v} is a ${(m as Doc)?.kind ?? 'thing without a kind'}, not a model.`); models[k] = m as ModelDoc; }
   return { ...doc, models };
 }
-export async function loadGame(path: string): Promise<Game> { const g = extname(path) === '.json' ? null : (await import(pathToFileURL(resolve(path)).href)).default; if (!g?.step || !g?.command) return fail(path, 'NOT_A_GAME', 'the default export is not a game.', 'Export default an object with start, command, step, view and tell.'); return g; }
+/** A game is a .json document, which holds no code, or a module that exports one with extra parts, or a Game written by hand. */
+export async function loadGame(path: string, o: { code?: boolean; allow?: (path: string) => string; set?: Record<string, unknown> } = { code: true }): Promise<Game> {
+  if (extname(path) === '.json') { const d = await settle(await loadDoc(path, o), path, o); if (d?.kind !== 'game') return fail(path, 'NOT_A_GAME', `is a ${(d as Doc)?.kind ?? 'document without a kind'}, not a game.`); return gameOf(o.set ? withChange(d, o.set) : d); }
+  if (!o.code) return fail(path, 'CODE_NOT_ALLOWED', 'this game is code, and running code is switched off here.', 'Write it as a .json game, or start the server with --code.'); const g = (await import(pathToFileURL(resolve(path)).href)).default;
+  if (!g?.step || !g?.command) return fail(path, 'NOT_A_GAME', 'the default export is not a game.', 'Export default gameOf(document, [mods]), or an object with start, command, step, view and tell.'); return g;
+}

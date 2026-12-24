@@ -1,0 +1,321 @@
+{
+ "voxel": 1,
+ "kind": "game",
+ "name": "lamplighter",
+ "about": "Light all 5 lamps before the night ends (75 seconds). Walk over embers to pick them up, up to 3. Each lamp takes one. Moths chase a carried flame and steal one, then rest.",
+ "models": {
+  "keeper": "./models/keeper.json",
+  "lamppost": "./models/lamppost.json",
+  "lamppost-dark": "./models/lamppost-dark.json",
+  "pine": "./models/pine.json",
+  "moth": "./models/moth.json",
+  "island": "./models/island.json",
+  "ember": "./models/ember.json"
+ },
+ "vars": {
+  "stolen": 0
+ },
+ "prefabs": {
+  "keeper": {
+   "tags": [
+    "player"
+   ],
+   "look": {
+    "model": "keeper",
+    "team": "#d9574a"
+   },
+   "body": {
+    "radius": 0.3
+   },
+   "move": {
+    "speed": 2.1
+   },
+   "touch": {
+    "tag": "ember",
+    "radius": 0.6
+   },
+   "vars": {
+    "embers": 1
+   }
+  },
+  "lamp": {
+   "tags": [
+    "lamp"
+   ],
+   "look": {
+    "model": "lamppost-dark"
+   },
+   "body": {
+    "radius": 0.28,
+    "fixed": true
+   },
+   "vars": {
+    "lit": false
+   }
+  },
+  "ember": {
+   "tags": [
+    "ember"
+   ],
+   "look": {
+    "model": "ember"
+   }
+  },
+  "moth": {
+   "tags": [
+    "moth"
+   ],
+   "look": {
+    "model": "moth",
+    "scale": 0.8,
+    "lift": 1.3,
+    "clip": "walk"
+   },
+   "move": {
+    "speed": 1.15
+   },
+   "touch": {
+    "tag": "player",
+    "radius": 0.5
+   },
+   "brain": {
+    "use": "moth"
+   }
+  },
+  "pine": {
+   "tags": [
+    "tree"
+   ],
+   "look": {
+    "model": "pine"
+   },
+   "body": {
+    "radius": 0.4,
+    "fixed": true
+   }
+  }
+ },
+ "brains": {
+  "moth": {
+   "start": "rest",
+   "states": {
+    "rest": {
+     "roam": 1.2,
+     "next": [
+      {
+       "after": 5,
+       "if": "player.vars.embers > 0",
+       "to": "hunt"
+      }
+     ]
+    },
+    "hunt": {
+     "chase": "player",
+     "next": [
+      {
+       "if": "player.vars.embers == 0",
+       "to": "rest"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "rules": [
+  {
+   "note": "pick up an ember",
+   "on": "touch",
+   "self": "player",
+   "other": "ember",
+   "if": "self.vars.embers < 3",
+   "do": [
+    {
+     "set": {
+      "self.vars.embers": "self.vars.embers + 1"
+     }
+    },
+    {
+     "remove": "other"
+    },
+    {
+     "after": 6,
+     "do": [
+      {
+       "spawn": "ember",
+       "at": "random",
+       "clear": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "note": "a moth steals the flame",
+   "on": "touch",
+   "self": "moth",
+   "other": "player",
+   "if": "self.brain.state == 'hunt' && other.vars.embers > 0",
+   "do": [
+    {
+     "set": {
+      "other.vars.embers": "other.vars.embers - 1",
+      "game.vars.stolen": "game.vars.stolen + 1"
+     }
+    },
+    {
+     "play": "other",
+     "clip": "hurt",
+     "for": 0.4
+    },
+    {
+     "say": "A moth stole an ember."
+    },
+    {
+     "state": "self",
+     "to": "rest"
+    },
+    {
+     "jump": "self",
+     "to": "edge"
+    }
+   ]
+  },
+  {
+   "note": "all lit",
+   "when": "count('lamp', it.vars.lit) == 5",
+   "do": [
+    {
+     "win": "Every lamp is lit. The island sleeps safely."
+    }
+   ]
+  },
+  {
+   "note": "dawn comes too soon",
+   "when": "game.time >= 75",
+   "do": [
+    {
+     "lose": "The night ran out."
+    }
+   ]
+  }
+ ],
+ "commands": {
+  "light": {
+   "about": "Light the unlit lamp beside you. Takes one ember.",
+   "needs": [
+    {
+     "if": "gap(self, nearest('lamp', !it.vars.lit)) < 1",
+     "else": "No unlit lamp is within reach."
+    },
+    {
+     "if": "self.vars.embers > 0",
+     "else": "You carry no ember."
+    }
+   ],
+   "do": [
+    {
+     "each": "lamp",
+     "if": "it == nearest('lamp', !it.vars.lit)",
+     "do": [
+      {
+       "set": {
+        "it.vars.lit": "true",
+        "it.look.model": "'lamppost'"
+       }
+      },
+      {
+       "face": "self",
+       "to": "it"
+      }
+     ]
+    },
+    {
+     "set": {
+      "self.vars.embers": "self.vars.embers - 1"
+     }
+    },
+    {
+     "stop": "self"
+    },
+    {
+     "play": "self",
+     "clip": "cast",
+     "for": 0.9,
+     "hold": true
+    }
+   ]
+  }
+ },
+ "hints": [
+  {
+   "do": "light"
+  },
+  {
+   "do": "go",
+   "to": "lamp",
+   "if": "!it.vars.lit && self.vars.embers > 0"
+  },
+  {
+   "do": "go",
+   "to": "ember",
+   "if": "self.vars.embers < 3"
+  }
+ ],
+ "levels": {
+  "island": {
+   "ground": {
+    "model": "island"
+   },
+   "bounds": 5.2,
+   "place": [
+    {
+     "prefab": "keeper",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "prefab": "lamp",
+     "count": 5,
+     "clear": 1.8
+    },
+    {
+     "prefab": "ember",
+     "count": 4,
+     "clear": 1
+    },
+    {
+     "prefab": "moth",
+     "count": 2,
+     "at": "edge"
+    },
+    {
+     "prefab": "pine",
+     "count": 12,
+     "clear": 0.3,
+     "vary": [
+      0.8,
+      1.2
+     ]
+    }
+   ]
+  }
+ },
+ "hud": [
+  "Lamps {count('lamp', it.vars.lit)} of 5",
+  "Embers {player.vars.embers} of 3",
+  "Night left {max(0, 75 - floor(game.time))}"
+ ],
+ "input": {
+  "click": "go",
+  " ": "light"
+ },
+ "mood": {
+  "base": "night",
+  "fill": 0.55
+ },
+ "camera": {
+  "radius": 4.6
+ }
+}

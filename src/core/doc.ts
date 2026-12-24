@@ -81,7 +81,7 @@ export interface SceneDoc {
   mood?: string | Partial<Mood> & { base?: string };
   size?: [number, number]; length?: number; fps?: number;
 }
-export type Doc = ModelDoc | SceneDoc;
+export type Doc = ModelDoc | SceneDoc | import('../engine/project.ts').GameDoc;
 
 /** One thing worth telling the author. `path` points into the document and `fix` says what to do about it. */
 export interface Issue { level: 'error' | 'warn'; code: string; path: string; message: string; fix?: string }

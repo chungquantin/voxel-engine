@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { checkGame, checkModel, play, type ModelDoc } from '../src/index.ts';
 import { loadDoc, toGlb } from '../src/node.ts';
-import game from '../examples/lamplighter.ts';
+import type { gameOf } from '../src/index.ts';
+import { loadGame } from '../src/node.ts';
+const game = (await loadGame('examples/lamplighter.game.json')) as ReturnType<typeof gameOf>;
 
 test('every example model is clean', async () => { for (const f of readdirSync('examples/models')) { const r = checkModel((await loadDoc(`examples/models/${f}`)) as ModelDoc); assert.deepEqual(r.issues, [], f); } });
 test('the example game keeps its promises', () => assert.deepEqual(checkGame(game, { seeds: 3, ticks: 1600 }).issues, []));

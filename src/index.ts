@@ -9,3 +9,6 @@ export { mesh, triangles, type Quads } from './core/mesh.ts';
 export { RIGS, clipsOf } from './core/clips.ts';
 export { Rng, hash4, noise2 } from './core/rng.ts';
 export { play, viewer, checkGame, type Game, type Command, type Order, type Playthrough } from './game.ts';
+export { gameOf, Engine, type Mod, type Thing, type World } from './engine/world.ts';
+export { validateGame, COMPONENTS, ACTS, EVENTS, type GameDoc } from './engine/project.ts';
+export { playtest, why, botPlay, reference, withChange } from './engine/study.ts';

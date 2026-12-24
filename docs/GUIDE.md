@@ -65,12 +65,37 @@ Give head and arms `"parent": "body"`. L is +x. Your own clip: `"wave": { "lengt
 
 ## A game
 
-A module whose default export is a `Game` (see `examples/lamplighter-rules.ts`): `start(seed)`, `command(state, c)`, `step(state)`, `view(state, t)`, `tell(state)`, `options(state)`, `over(state)`.
+A game is one document: `"kind": "game"`. Start from `examples/hearthwatch.game.json` or `examples/lamplighter.game.json`. `reference` lists every component, event, action and function.
 
-- State is plain JSON. Randomness comes from `Rng`, with its number kept in the state. No clocks and no `Math.random` in the rules.
-- `command` returns null, or a sentence saying why not, and then changes nothing.
-- `view` returns a scene. Keep model documents as constants so they are compiled once.
-- `check game.ts --game` plays it with random legal commands and tests all of this. `play` is how you play it: give `orders` and `ticks`, read `now` and `options`, look at the picture, go on with `--save`.
+```json
+{ "voxel": 1, "kind": "game", "name": "gather", "about": "Pick up 3 embers in 30 seconds.",
+  "models": { "keeper": "./models/keeper.json", "ember": "./models/ember.json", "island": "./models/island.json" },
+  "prefabs": {
+    "keeper": { "tags": ["player"], "look": { "model": "keeper" }, "body": { "radius": 0.3 }, "move": { "speed": 2 }, "touch": { "tag": "ember", "radius": 0.6 }, "vars": { "got": 0 } },
+    "ember": { "tags": ["ember"], "look": { "model": "ember" } } },
+  "rules": [
+    { "on": "touch", "self": "player", "other": "ember", "do": [ { "set": { "self.vars.got": "self.vars.got + 1" } }, { "remove": "other" } ] },
+    { "when": "player.vars.got == 3", "do": [ { "win": "All gathered." } ] },
+    { "when": "game.time > 30", "do": [ { "lose": "Too slow." } ] } ],
+  "hints": [ { "do": "go", "to": "ember" } ], "hud": ["{player.vars.got} of 3"], "input": { "click": "go" },
+  "levels": { "one": { "ground": { "model": "island" }, "bounds": 5, "place": [ { "prefab": "keeper", "at": [0, 0] }, { "prefab": "ember", "count": 3, "clear": 1 } ] } } }
+```
+
+- **Prefabs** are tags plus components. `extends` starts from another. Your own numbers go in `vars`. Things tagged `keep` follow the player to the next level.
+- **Rules** start with one of `on` (an event), `when` (once, on becoming true) or `every` (seconds). In them, `self` and `other` are the two in the event and `it` is the one being looked at.
+- **Expressions** are strings, so a word inside one needs its own quotes: `"self.brain.state == 'hunt'"`. A thing that is gone reads as null, and no comparison with null is true.
+- **Commands** are what a player can do besides `go` and `stop`. Give each `needs` a reason; whoever plays will read it.
+- **Hints**, best first, say what is worth doing. `options` and the stand-in players use them, so write them: without hints, `playtest` cannot tell you anything.
+
+Work in this loop:
+
+1. `check` finds wrong names and plays five short random games.
+2. `play --seed 3 --ticks 60 --orders '[{"do":"go","x":2,"z":1}]' --out out/turn.png`: play it and look at it.
+3. `inspect --ticks 200 --pick keeper`: every value on a thing. `why --thing keeper --path health.now --bot hints --ticks 900`: how it got that way.
+4. `playtest`: win rates for a stand-in that follows hints, one that acts at random and one that does nothing. Aim for the first to win often, the second seldom, the last never.
+5. `playtest --set '{"prefabs.gloam.move.speed": 1.2}'`: compare a change before writing it down.
+
+When data is not enough, a `.ts` module can export `gameOf(doc, [mod])`; see `docs/ARCHITECTURE.md`. Rules in code must keep state in plain JSON and use no clock and no `Math.random`.
 
 ## Taste
 

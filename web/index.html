@@ -7,5 +7,8 @@ html,body{margin:0;height:100%;background:#1a1d30;color:#eceaf4;font:15px/1.45 u
 select,button{font:inherit;color:inherit;background:#2b3050;border:1px solid #474f7c;border-radius:8px;padding:8px 12px;min-height:40px}
 select:focus-visible,button:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
 #say{position:fixed;left:16px;bottom:16px;max-width:52ch;margin:0;text-shadow:0 1px 3px #000}
+#hud{position:fixed;right:16px;top:16px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
+#keys{position:fixed;right:16px;bottom:16px;display:flex;gap:8px}
+@media(max-width:600px){#say{bottom:72px}#hud{top:72px}}
 </style></head>
-<body><div id="stage"></div><div id="bar"><select id="what" aria-label="What to show"></select><select id="clip" aria-label="Clip"></select><button id="again">New game</button></div><p id="say" role="status"></p><script type="module" src="./main.ts"></script></body></html>
+<body><div id="stage"></div><div id="bar"><select id="what" aria-label="What to show"></select><select id="clip" aria-label="Clip"></select><button id="again">New game</button></div><div id="hud"></div><div id="keys"></div><p id="say" role="status"></p><script type="module" src="./main.ts"></script></body></html>

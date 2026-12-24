@@ -57,6 +57,7 @@ improvements reach every output. Frames can be made in any order, which is why f
 |---|---|---|
 | `src/core` | anywhere | documents, validation, voxels, mesh, clips, scenes, checks |
 | `src/game.ts` | anywhere | the game contract, playing, replaying, testing promises |
+| `src/engine` | anywhere | games as documents: components, rules, brains, the tick, `why` and `playtest`. See [ARCHITECTURE.md](ARCHITECTURE.md) |
 | `src/draw` | Node | the still renderer, sheets, sprites, PNG, APNG, GIF |
 | `src/out` | Node | glTF, MagicaVoxel, MP4 |
 | `src/three.ts` | browser | full-speed view of the same frames |
@@ -71,7 +72,7 @@ improvements reach every output. Frames can be made in any order, which is why f
 
 ## Next, in order
 
-1. **Move one game over.** Convert its library with `fromParts`, then draw through `SceneView`. That will show what the engine is missing better than any plan.
+1. **Move one game over.** Convert its library with `fromParts`, write its creatures as prefabs, then draw through `SceneView`. That will show what the engine is missing better than any plan.
 2. **Particles and weather** as functions of time and seed, so they stay repeatable.
 3. **Sound**: cues on clips and scenes, mixed into `.mp4`. Both games already make music in code.
 4. **Text**: captions with a font that covers Vietnamese.

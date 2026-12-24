@@ -1,0 +1,293 @@
+{
+ "voxel": 1,
+ "kind": "model",
+ "name": "gloam",
+ "rig": "biped",
+ "note": "A night creature of wet bark, with lit eyes and long arms.",
+ "paints": {
+  "bark": {
+   "ramp": [
+    "#2b2740",
+    "#383253",
+    "#463f68"
+   ],
+   "style": "rough",
+   "grain": 2
+  },
+  "moss": {
+   "ramp": [
+    "#3f6b66",
+    "#558a7c"
+   ]
+  },
+  "eye": {
+   "ramp": [
+    "#ff6a5a"
+   ],
+   "glow": true
+  },
+  "claw": {
+   "ramp": [
+    "#b9b2cf",
+    "#d9d4ea"
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "body",
+   "pivot": [
+    0,
+    5,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "box",
+     "at": [
+      -4,
+      0,
+      -3
+     ],
+     "size": [
+      8,
+      8,
+      6
+     ],
+     "paint": "bark",
+     "round": true
+    },
+    {
+     "shape": "box",
+     "at": [
+      -5,
+      5,
+      -4
+     ],
+     "size": [
+      10,
+      4,
+      8
+     ],
+     "paint": "bark",
+     "round": true
+    },
+    {
+     "shape": "box",
+     "at": [
+      -5,
+      8,
+      -4
+     ],
+     "size": [
+      10,
+      1,
+      8
+     ],
+     "paint": "moss",
+     "mode": "tint"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -2,
+      1,
+      2
+     ],
+     "size": [
+      4,
+      4,
+      1
+     ],
+     "paint": "moss",
+     "mode": "tint"
+    }
+   ]
+  },
+  {
+   "name": "head",
+   "pivot": [
+    0,
+    13,
+    1
+   ],
+   "parent": "body",
+   "shapes": [
+    {
+     "shape": "box",
+     "at": [
+      -3,
+      0,
+      -3
+     ],
+     "size": [
+      6,
+      5,
+      7
+     ],
+     "paint": "bark",
+     "round": true
+    },
+    {
+     "shape": "stamp",
+     "at": [
+      -2,
+      3,
+      3
+     ],
+     "rows": [
+      "e..e",
+      "e..e"
+     ],
+     "key": {
+      "e": "eye"
+     }
+    },
+    {
+     "shape": "box",
+     "at": [
+      -4,
+      4,
+      -2
+     ],
+     "size": [
+      1,
+      3,
+      2
+     ],
+     "paint": "bark",
+     "mirror": true
+    },
+    {
+     "shape": "box",
+     "at": [
+      -5,
+      6,
+      -2
+     ],
+     "size": [
+      1,
+      3,
+      1
+     ],
+     "paint": "moss",
+     "mirror": true
+    }
+   ]
+  },
+  {
+   "name": "armL",
+   "pivot": [
+    5,
+    13,
+    0
+   ],
+   "parent": "body",
+   "shapes": [
+    {
+     "shape": "box",
+     "at": [
+      0,
+      -9,
+      -2
+     ],
+     "size": [
+      3,
+      10,
+      4
+     ],
+     "paint": "bark",
+     "cap": true
+    },
+    {
+     "shape": "box",
+     "at": [
+      0,
+      -11,
+      -2
+     ],
+     "size": [
+      1,
+      2,
+      1
+     ],
+     "paint": "claw"
+    },
+    {
+     "shape": "box",
+     "at": [
+      2,
+      -11,
+      -2
+     ],
+     "size": [
+      1,
+      2,
+      1
+     ],
+     "paint": "claw"
+    },
+    {
+     "shape": "box",
+     "at": [
+      1,
+      -11,
+      1
+     ],
+     "size": [
+      1,
+      2,
+      1
+     ],
+     "paint": "claw"
+    }
+   ]
+  },
+  {
+   "name": "armR",
+   "mirrorOf": "armL"
+  },
+  {
+   "name": "legL",
+   "pivot": [
+    2,
+    5,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "box",
+     "at": [
+      -1,
+      -5,
+      -2
+     ],
+     "size": [
+      3,
+      5,
+      4
+     ],
+     "paint": "bark"
+    },
+    {
+     "shape": "box",
+     "at": [
+      -1,
+      -5,
+      2
+     ],
+     "size": [
+      3,
+      1,
+      1
+     ],
+     "paint": "claw"
+    }
+   ]
+  },
+  {
+   "name": "legR",
+   "mirrorOf": "legL"
+  }
+ ]
+}

@@ -101,7 +101,7 @@ export function boundsOf(items: Item[]): { min: Vec3; max: Vec3 } | null {
   return any ? { min, max } : null;
 }
 function frameAll(s: Scene): View {
-  const v: View = { target: [0, 0.8, 0], radius: 2, turn: 36, tilt: 28, fov: s.doc.camera?.fov ?? 24 }, grounds = new Set(s.placed.map((a) => a.on)); s.still = v;
+  const v: View = { target: [0, 0.8, 0], radius: 2, turn: 36, tilt: 28, fov: s.doc.camera?.fov ?? 24 }, grounds = new Set(s.placed.map((a) => a.on)); s.still = v; const c = s.doc.camera; if (c?.target !== undefined && c.radius !== undefined) return v;
   const all = frameAt(s, 0).items, main = all.filter((i) => !grounds.has(i.actor) && !i.actor.includes('#')), b = boundsOf(main.length ? main : all);
   if (b) { v.target = [0, 1, 2].map((k) => (b.min[k] + b.max[k]) / 2) as Vec3; v.radius = Math.max(0.3, Math.hypot(b.max[0] - b.min[0], b.max[1] - b.min[1], b.max[2] - b.min[2]) / 2) * 1.12; }
   return v;

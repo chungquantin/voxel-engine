@@ -1,0 +1,574 @@
+{
+ "voxel": 1,
+ "kind": "game",
+ "name": "hearthwatch",
+ "about": "Keep the great fire alive through two nights. Gloams come out of the dark to smother it. Swing your staff when they are close, and carry kindling back to feed the fire.",
+ "models": {
+  "keeper": "./models/keeper.json",
+  "gloam": "./models/gloam.json",
+  "hearth": "./models/hearth.json",
+  "pine": "./models/pine.json",
+  "rock": "./models/rock.json",
+  "island": "./models/island.json",
+  "ember": "./models/ember.json",
+  "hut": "./models/hut.json"
+ },
+ "prefabs": {
+  "keeper": {
+   "tags": [
+    "player",
+    "keep",
+    "warm"
+   ],
+   "look": {
+    "model": "keeper",
+    "team": "#d9574a"
+   },
+   "body": {
+    "radius": 0.3
+   },
+   "move": {
+    "speed": 2.4
+   },
+   "health": {
+    "max": 10
+   },
+   "touch": {
+    "tag": "kindling",
+    "radius": 0.6
+   },
+   "vars": {
+    "ready": true,
+    "kindling": 0
+   }
+  },
+  "hearth": {
+   "tags": [
+    "hearth",
+    "warm"
+   ],
+   "look": {
+    "model": "hearth",
+    "scale": 1.2
+   },
+   "body": {
+    "radius": 0.75,
+    "fixed": true
+   },
+   "health": {
+    "max": 20
+   }
+  },
+  "gloam": {
+   "tags": [
+    "foe"
+   ],
+   "look": {
+    "model": "gloam"
+   },
+   "body": {
+    "radius": 0.32
+   },
+   "move": {
+    "speed": 0.95
+   },
+   "health": {
+    "max": 2
+   },
+   "strike": {
+    "tag": "warm",
+    "damage": 1,
+    "range": 0.75,
+    "every": 2.4,
+    "wind": 0.45
+   },
+   "brain": {
+    "use": "gloam"
+   }
+  },
+  "brute": {
+   "extends": "gloam",
+   "tags": [
+    "brute"
+   ],
+   "look": {
+    "scale": 1.5
+   },
+   "body": {
+    "radius": 0.5
+   },
+   "move": {
+    "speed": 0.65
+   },
+   "health": {
+    "max": 5
+   },
+   "strike": {
+    "damage": 3,
+    "every": 2.2,
+    "wind": 0.7
+   }
+  },
+  "kindling": {
+   "tags": [
+    "kindling"
+   ],
+   "look": {
+    "model": "ember"
+   }
+  },
+  "pine": {
+   "look": {
+    "model": "pine"
+   },
+   "body": {
+    "radius": 0.4,
+    "fixed": true
+   }
+  },
+  "rock": {
+   "look": {
+    "model": "rock"
+   },
+   "body": {
+    "radius": 0.35,
+    "fixed": true
+   }
+  },
+  "hut": {
+   "look": {
+    "model": "hut",
+    "team": "#d9574a"
+   },
+   "body": {
+    "radius": 0.95,
+    "fixed": true
+   }
+  }
+ },
+ "brains": {
+  "gloam": {
+   "start": "smother",
+   "states": {
+    "smother": {
+     "chase": "nearest('hearth')",
+     "next": [
+      {
+       "if": "gap(self, player) < 1.6",
+       "to": "hunt"
+      }
+     ]
+    },
+    "hunt": {
+     "chase": "player",
+     "next": [
+      {
+       "if": "gap(self, player) > 2.6",
+       "to": "smother"
+      },
+      {
+       "after": 5,
+       "to": "smother"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "vars": {
+  "felled": 0
+ },
+ "rules": [
+  {
+   "note": "night one comes in pairs",
+   "every": 8,
+   "if": "game.level == 'first' && game.time < 40",
+   "do": [
+    {
+     "spawn": "gloam",
+     "at": "edge"
+    },
+    {
+     "spawn": "gloam",
+     "at": "edge"
+    }
+   ]
+  },
+  {
+   "note": "night two is heavier",
+   "every": 8,
+   "if": "game.level == 'second' && game.time < 48",
+   "do": [
+    {
+     "spawn": "gloam",
+     "at": "edge"
+    },
+    {
+     "spawn": "gloam",
+     "at": "edge"
+    }
+   ]
+  },
+  {
+   "note": "brutes",
+   "every": 20,
+   "if": "game.level == 'second' && game.time < 48",
+   "do": [
+    {
+     "spawn": "brute",
+     "at": "edge"
+    },
+    {
+     "say": "Something large is coming."
+    }
+   ]
+  },
+  {
+   "note": "count the fallen; some drop kindling",
+   "on": "died",
+   "self": "foe",
+   "do": [
+    {
+     "set": {
+      "game.vars.felled": "game.vars.felled + 1"
+     }
+    },
+    {
+     "if": "chance(0.5) || has(self, 'brute')",
+     "do": [
+      {
+       "spawn": "kindling",
+       "at": "self"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "note": "pick up kindling",
+   "on": "touch",
+   "self": "player",
+   "other": "kindling",
+   "do": [
+    {
+     "set": {
+      "self.vars.kindling": "self.vars.kindling + 1"
+     }
+    },
+    {
+     "remove": "other"
+    }
+   ]
+  },
+  {
+   "note": "struck foes stagger",
+   "on": "hurt",
+   "self": "foe",
+   "other": "player",
+   "do": [
+    {
+     "push": "self",
+     "from": "other",
+     "by": "0.45"
+    },
+    {
+     "state": "self",
+     "to": "hunt"
+    }
+   ]
+  },
+  {
+   "note": "the fire gutters",
+   "on": "hurt",
+   "self": "hearth",
+   "if": "self.health.now == 8",
+   "do": [
+    {
+     "say": "The fire is guttering. Feed it."
+    }
+   ]
+  },
+  {
+   "note": "the player falls",
+   "on": "died",
+   "self": "player",
+   "do": [
+    {
+     "lose": "The keeper fell, and the fire with them."
+    }
+   ]
+  },
+  {
+   "note": "the fire dies",
+   "on": "died",
+   "self": "hearth",
+   "do": [
+    {
+     "lose": "The great fire went out."
+    }
+   ]
+  },
+  {
+   "note": "first night held",
+   "when": "game.level == 'first' && game.time > 42 && count('foe') == 0",
+   "do": [
+    {
+     "say": "The first night is held. The second is colder."
+    },
+    {
+     "heal": "player",
+     "by": 3
+    },
+    {
+     "level": "second"
+    }
+   ]
+  },
+  {
+   "note": "second night held",
+   "when": "game.level == 'second' && game.time > 50 && count('foe') == 0",
+   "do": [
+    {
+     "win": "Dawn. The fire still burns, and {game.vars.felled} gloams do not."
+    }
+   ]
+  }
+ ],
+ "commands": {
+  "swing": {
+   "about": "Swing your staff at every foe within 1.3 blocks. Takes half a second.",
+   "needs": [
+    {
+     "if": "self.vars.ready",
+     "else": "Still recovering from the last swing."
+    },
+    {
+     "if": "count('foe', gap(self, it) < 1.6) > 0",
+     "else": "No foe is close enough."
+    }
+   ],
+   "do": [
+    {
+     "set": {
+      "self.vars.ready": "false"
+     }
+    },
+    {
+     "face": "self",
+     "to": "nearest('foe')"
+    },
+    {
+     "play": "self",
+     "clip": "attack",
+     "for": 0.55,
+     "hold": true
+    },
+    {
+     "after": 0.3,
+     "do": [
+      {
+       "each": "foe",
+       "if": "gap(self, it) < 1.3 + it.body.radius",
+       "do": [
+        {
+         "damage": "it"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "after": 0.6,
+     "do": [
+      {
+       "set": {
+        "self.vars.ready": "true"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "feed": {
+   "about": "Feed the fire with one kindling while beside it. Its warmth mends you too.",
+   "needs": [
+    {
+     "if": "self.vars.kindling > 0",
+     "else": "You carry no kindling."
+    },
+    {
+     "if": "gap(self, nearest('hearth')) < 1.5",
+     "else": "The fire is too far away."
+    },
+    {
+     "if": "count('hearth', it.health.now < it.health.max) > 0 || self.health.now < self.health.max",
+     "else": "The fire burns at its brightest and you are well."
+    }
+   ],
+   "do": [
+    {
+     "set": {
+      "self.vars.kindling": "self.vars.kindling - 1"
+     }
+    },
+    {
+     "play": "self",
+     "clip": "cast",
+     "for": 0.7,
+     "hold": true
+    },
+    {
+     "each": "hearth",
+     "do": [
+      {
+       "heal": "it",
+       "by": 3
+      }
+     ]
+    },
+    {
+     "heal": "self",
+     "by": 2
+    }
+   ]
+  }
+ },
+ "hints": [
+  {
+   "do": "swing"
+  },
+  {
+   "do": "feed"
+  },
+  {
+   "do": "go",
+   "to": "hearth",
+   "if": "self.vars.kindling > 0 && (it.health.now < 14 || self.health.now < 7) && count('foe', gap(player, it) < 1.6) == 0"
+  },
+  {
+   "do": "go",
+   "to": "foe",
+   "if": "gap(it, nearest('hearth')) < 3.5"
+  },
+  {
+   "do": "go",
+   "to": "kindling"
+  },
+  {
+   "do": "go",
+   "to": "foe"
+  }
+ ],
+ "start": "first",
+ "levels": {
+  "first": {
+   "ground": {
+    "model": "island"
+   },
+   "bounds": 5.4,
+   "place": [
+    {
+     "prefab": "hearth",
+     "at": [
+      0,
+      0
+     ],
+     "id": "hearth"
+    },
+    {
+     "prefab": "keeper",
+     "at": [
+      0.6,
+      1.6
+     ]
+    },
+    {
+     "prefab": "hut",
+     "at": [
+      -2.6,
+      -2.8
+     ]
+    },
+    {
+     "prefab": "pine",
+     "count": 8,
+     "at": "random",
+     "clear": 0.9,
+     "vary": [
+      0.8,
+      1.2
+     ]
+    },
+    {
+     "prefab": "rock",
+     "count": 3,
+     "clear": 0.9
+    }
+   ]
+  },
+  "second": {
+   "ground": {
+    "model": "island"
+   },
+   "bounds": 5.4,
+   "place": [
+    {
+     "prefab": "hearth",
+     "at": [
+      0,
+      0
+     ],
+     "id": "hearth"
+    },
+    {
+     "prefab": "keeper",
+     "at": [
+      0.6,
+      1.6
+     ]
+    },
+    {
+     "prefab": "hut",
+     "at": [
+      -2.6,
+      -2.8
+     ]
+    },
+    {
+     "prefab": "pine",
+     "count": 11,
+     "at": "random",
+     "clear": 0.9,
+     "vary": [
+      0.8,
+      1.2
+     ]
+    },
+    {
+     "prefab": "rock",
+     "count": 3,
+     "clear": 0.9
+    }
+   ]
+  }
+ },
+ "hud": [
+  "Fire {max(0, nearest('hearth').health.now)} of 20",
+  "Health {max(0, player.health.now)} of 10",
+  "Kindling {player.vars.kindling}",
+  "{game.level} night, {floor(game.time)} s"
+ ],
+ "input": {
+  "click": "go",
+  " ": "swing",
+  "e": "feed"
+ },
+ "mood": {
+  "base": "night",
+  "fill": 0.55
+ },
+ "camera": {
+  "radius": 4.4,
+  "lead": 0.6
+ }
+}

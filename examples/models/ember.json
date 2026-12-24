@@ -1,0 +1,98 @@
+{
+ "voxel": 1,
+ "kind": "model",
+ "name": "ember",
+ "note": "A coal that hovers and turns.",
+ "rules": {
+  "floats": true
+ },
+ "paints": {
+  "hot": {
+   "ramp": [
+    "#ff8a3a",
+    "#ffc061",
+    "#fff0b8"
+   ],
+   "glow": true
+  }
+ },
+ "parts": [
+  {
+   "name": "coal",
+   "pivot": [
+    0,
+    5,
+    0
+   ],
+   "shapes": [
+    {
+     "shape": "ball",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 2,
+     "paint": "hot"
+    }
+   ]
+  }
+ ],
+ "clips": {
+  "idle": {
+   "length": 1.6,
+   "loop": true,
+   "tracks": {
+    "root": {
+     "move": [
+      [
+       0,
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      [
+       0.8,
+       [
+        0,
+        2,
+        0
+       ]
+      ],
+      [
+       1.6,
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     ]
+    },
+    "coal": {
+     "rot": [
+      [
+       0,
+       [
+        0,
+        0,
+        0
+       ],
+       "linear"
+      ],
+      [
+       1.6,
+       [
+        0,
+        90,
+        0
+       ]
+      ]
+     ]
+    }
+   }
+  }
+ }
+}
